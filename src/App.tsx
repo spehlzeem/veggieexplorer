@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Icon } from './components/Icon';
+import { Icon, Sprout } from './components/Icon';
 import { plantById } from './data/plants';
 import { useRoute, useToday } from './lib/hooks';
 import { byTime, slotForHour, type Meal, type Slot } from './lib/meals';
@@ -72,16 +72,30 @@ export function App() {
   }, [changes]);
 
   const last = changes.at(-1);
+  const feedback = (
+    <div className="toast" role="status">
+      {last && (
+        <>
+          <span>{last.label}</span>
+          <button type="button" onClick={undo}>Undo</button>
+          <button type="button" className="icon-button" aria-label="Dismiss" onClick={() => setChanges([])}><Icon name="close" /></button>
+        </>
+      )}
+    </div>
+  );
   const shared = { meals, week, day, today, slot, onDay, onSlot: setPickedSlot, act };
   return (
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.querySelector<HTMLElement>('main h1')?.focus(); }}>Skip to content</a>
       <header className="top">
-        <a className="wordmark" href="#/">Veggie Explorer</a>
+        <a className="wordmark" href="#/"><Sprout />Veggie Explorer</a>
         <nav aria-label="Pages">
-          {PAGES.map(([page, href, name]) => <a key={page} href={href} aria-current={route.page === page || (page === 'guide' && plant) ? 'page' : undefined}>{name}</a>)}
+          {PAGES.map(([page, href, name]) => <a key={page} href={href} aria-current={route.page === page || (page === 'guide' && plant) ? 'page' : undefined}><Icon name={page === 'today' ? 'calendar' : page === 'guide' ? 'book' : 'leaf'} />{name}</a>)}
         </nav>
-        <a className="tally" href="#/week"><strong>{week.size}</strong> of {GOAL} plants</a>
+        <a className="tally" href="#/week">
+          <Icon name="leaf" />
+          <span><strong key={week.size}>{week.size}</strong> of {GOAL} plants</span>
+        </a>
       </header>
       {trouble && (
         <p className="trouble" role="alert">
@@ -90,22 +104,14 @@ export function App() {
             : 'Your earlier meals could not be read. A copy is kept in this browser, and this is a fresh start.'}
         </p>
       )}
-      {route.page === 'today' && <Today {...shared} />}
+      {route.page === 'today' && <Today {...shared} feedback={feedback} />}
       {route.page === 'week' && <Week {...shared} />}
       {route.page === 'guide' && <Guide week={week} />}
       {route.page === 'plant' && <PlantPage key={route.id} id={route.id} {...shared} week={week} />}
       <footer className="foot">
         <p>Dosha and Chinese medicine notes describe traditions, and their lists disagree. They are for learning about food, not for diagnosing or treating illness. Your meals are saved only in this browser.</p>
       </footer>
-      <div className="toast" role="status">
-        {last && (
-          <>
-            <span>{last.label}</span>
-            <button type="button" onClick={undo}>Undo</button>
-            <button type="button" className="icon-button" aria-label="Dismiss" onClick={() => setChanges([])}><Icon name="close" /></button>
-          </>
-        )}
-      </div>
+      {route.page !== 'today' && feedback}
     </>
   );
 }
