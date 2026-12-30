@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { soil, usePlantArt } from '../art/art';
+import { usePlantArt } from '../art/art';
 import { plantById } from '../data/plants';
 import { useStillOffscreen } from '../lib/hooks';
 import type { MealPlant } from '../lib/meals';
@@ -41,7 +41,6 @@ export function Garden({ plants, chosen, onChoose, empty, reading, greet }: Prop
   const about = DOSHAS.find((d) => d.id === asked);
   return (
     <section className="garden" ref={scene} aria-label="Your meal, growing">
-      <div className="soil" aria-hidden="true" dangerouslySetInnerHTML={{ __html: soil }} />
       <div className="scene">
         {plants.length ? (
           <ul className="row" ref={row} aria-label="Plants in this meal">

@@ -51,7 +51,7 @@ function rank(plant: Plant, term: string): number {
   return name.includes(term) && term.length > 2 ? 4 : 9;
 }
 
-const plantOption = (plant: Plant, before: MealPlant[], around: Around, raw?: boolean): Option => ({
+export const plantOption = (plant: Plant, before: MealPlant[], around: Around, raw?: boolean): Option => ({
   key: plant.id,
   kind: 'plant',
   title: plant.name,

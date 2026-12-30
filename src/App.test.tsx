@@ -149,3 +149,67 @@ it('points out relatives already eaten this week', async () => {
   await log('carrot, celery and cumin');
   expect(screen.getByText(/2 eaten this week/)).toBeTruthy();
 });
+
+it('picks by sight, keeps the meal through a shuffle and can undo a second tap', async () => {
+  render(<App />);
+  const user = userEvent.setup();
+  await user.click(screen.getByRole('button', { name: /^Add Tomato to / }));
+  expect(plants()).toEqual(['Tomato']);
+  tally(1);
+  await user.click(screen.getByRole('button', { name: 'Shuffle' }));
+  expect(screen.queryByRole('button', { name: /^Add Eggplant to / })).toBeNull();
+  const tomato = screen.getByRole('button', { name: /^Take Tomato out of / });
+  expect(tomato.getAttribute('aria-pressed')).toBe('true');
+  await user.click(tomato);
+  tally(0);
+  await user.click(screen.getByRole('button', { name: 'Undo' }));
+  expect(plants()).toEqual(['Tomato']);
+  tally(1);
+});
+
+it('turns the garden into a list of illustrated search results that work by pointer or keyboard', async () => {
+  render(<App />);
+  const user = userEvent.setup();
+  await user.type(field(), 'be');
+  const results = screen.getByRole('listbox', { name: 'Matching plants' });
+  expect(field().getAttribute('aria-controls')).toBe(results.id);
+  await user.click(within(results).getByRole('option', { name: /^Beet,/ }));
+  expect(plants()).toEqual(['Beet']);
+  expect(document.activeElement).toBe(field());
+  await user.type(field(), 'pe');
+  const next = screen.getAllByRole('option')[1]!;
+  await user.keyboard('{ArrowDown}');
+  expect(next.getAttribute('aria-selected')).toBe('true');
+  await user.keyboard('{Enter}');
+  expect(plants()).toEqual(['Beet', next.textContent]);
+});
+
+it('lets a person pick individual ingredients from a dish and add the rest without duplicates', async () => {
+  render(<App />);
+  const user = userEvent.setup();
+  await user.type(field(), 'burrito');
+  expect(screen.getByRole('option', { name: 'Add burrito (6 plants)' })).toBeTruthy();
+  await user.click(screen.getByRole('button', { name: /^Add Black bean to / }));
+  expect(plants()).toEqual(['Black bean']);
+  expect(field().value).toBe('burrito');
+  await user.click(screen.getByRole('button', { name: 'Add 5 remaining plants' }));
+  expect(plants()).toEqual(['Black bean', 'Corn', 'Sweet pepper', 'Onion', 'Cilantro', 'Avocado']);
+  tally(6);
+});
+
+it('prevents a repeat submission of a complete dish, including when a meal is named', async () => {
+  render(<App />);
+  const user = await log('burrito for lunch');
+  await user.click(screen.getByRole('button', { name: 'Dinner' }));
+  await user.type(field(), 'burrito for lunch');
+  const done = screen.getByRole('option', { name: 'Already in lunch' });
+  expect(done.getAttribute('aria-disabled')).toBe('true');
+  await user.click(done);
+  await user.keyboard('{Enter}');
+  expect(field().value).toBe('burrito for lunch');
+  expect(plants()).toEqual([]);
+  await user.click(screen.getByRole('button', { name: 'Clear' }));
+  await user.keyboard('{Escape}');
+  await user.click(screen.getByRole('button', { name: 'Undo' }));
+  tally(0);
+});
