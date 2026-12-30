@@ -589,6 +589,111 @@ def mustard():
 PL.update({'cabbage':cabbage,'cauliflower':cauliflower,'celery':celery,'eggplant':eggplant,'zucchini':zucchini,'pumpkin':pumpkin,'asparagus':asparagus,'peas':peas,'okra':okra,'fennel':fennel,
   'turmeric':turmeric,'black-pepper':black_pepper,'cumin':cumin,'cinnamon':cinnamon,'cardamom':cardamom,'clove':clove,'nutmeg':nutmeg,'saffron':saffron,'green-chili':chili,'mustard-seed':mustard})
 
+# ---------- ten more vegetables ----------
+def leek():
+    up=''
+    for i,(a,L) in enumerate(((-46,112),(46,114),(-30,142),(30,144),(-14,162),(14,164),(0,150))):
+        y=GY-46-i*5; up+=f'<g transform="translate(100 {y}) rotate({a})">'+P(f'M-6,6 C-9,{f(-L*.4)} -8,{f(-L*.76)} 0,{-L} C8,{f(-L*.76)} 9,{f(-L*.4)} 6,6 Z',['#5F8F62','#4F7F55','#6E9C6C'][i%3],'#3F6B47',1)+P(f'M0,4 L0,{f(-L*.92)}','none','#BFD8B4',1.2)+'</g>'
+    shaft=P(f'M87,{GY-78} C86,{GY-30} 84,{GY+20} 82,{GY+54} C82,{GY+72} 118,{GY+72} 118,{GY+54} C116,{GY+20} 114,{GY-30} 113,{GY-78} Z','#F6F3E2','#A9BF84',1.5)+P(f'M87,{GY-78} C86,{GY-44} 86,{GY-22} 85,{GY-4} L115,{GY-4} C114,{GY-22} 114,{GY-44} 113,{GY-78} Z','#C3D9A2')+P(f'M94,{GY-76} C93,{GY-20} 92,{GY+30} 91,{GY+62} M106,{GY-76} C107,{GY-20} 108,{GY+30} 109,{GY+62} M100,{GY-60} L100,{GY+64}','none','#A9BF84',1.2)
+    return wrap(up,roots(100,GY+66,411,13,78,1.7,1.4)+shaft)
+def daikon():
+    up=''
+    for a,L,W in((-50,104,15),(48,106,15),(-30,138,17),(28,140,17),(-10,156,18),(10,150,17)):
+        o=P(f'M0,0 L0,{f(-L*.9)}','none','#B8CF8E',3.6)
+        for t in(.24,.36,.48,.6):
+            for sd in(-1,1): o+=blade(0,-L*t,sd*62,20+t*16,8.5,*((GREEN,GDK) if sd>0 else ('#6E9A45',GREEN)),side=False)
+        up+=f'<g transform="translate(100 {GY-16}) rotate({a})">{o}{blade(0,-L*.62,0,L*.38,W)}</g>'
+    down=roots(100,GY+132,421,4,34,1.1,1,RT)+P(f'M100,{GY-22} C126,{GY-22} 129,{GY-4} 128,{GY+30} C127,{GY+84} 116,{GY+126} 101,{GY+162} C88,{GY+126} 75,{GY+84} 73,{GY+30} C71,{GY-4} 76,{GY-22} 100,{GY-22} Z','#F8F5EA','#B9B08E',1.8)
+    down+=P(f'M76,{GY-12} C79,{GY-20} 88,{GY-22} 100,{GY-22} C114,{GY-22} 125,{GY-19} 127,{GY-8} C116,{GY-3} 88,{GY-3} 76,{GY-12} Z','#CFE0AE')+P(f'M116,{GY-16} C126,{GY+20} 122,{GY+80} 103,{GY+150} C118,{GY+122} 127,{GY+80} 128,{GY+30} C129,{GY+4} 127,{GY-14} 116,{GY-16} Z','#E4DDC6')+P(f'M82,{GY+18} h9 M108,{GY+38} h9 M84,{GY+62} h8 M106,{GY+84} h7 M92,{GY+108} h7','none','#B9B08E',1.3)
+    return wrap(up,down)
+def bud(x,y,s,op=False):
+    """an artichoke: scales in rows, or a thistle flower once it opens"""
+    o=P('M0,30 L0,12','none','#7F9A6A',7)
+    if op:
+        r=random.Random(7); o+=P(' '.join(f'M0,-4 L{f(math.sin(t)*r.uniform(22,30))},{f(-6-math.cos(t)*r.uniform(26,36))}' for t in[(-1.25+2.5*i/34) for i in range(35)]),'none','#8A5FA8',2.4)+P(' '.join(f'M0,-4 L{f(math.sin(t)*24)},{f(-8-math.cos(t)*24)}' for t in[(-1+2*i/14) for i in range(15)]),'none','#B79AD0',1.4)
+    for row,(n,yy,w,sz) in enumerate(((3,-14,9,19),(4,-4,17,20),(5,6,22,19),(4,15,17,16))):
+        if op and row==0: continue
+        for i in range(n):
+            dx=-w+2*w*i/(n-1); o+=f'<g transform="translate({f(dx)} {yy}) rotate({f(dx*1.1)})">'+P(f'M-8,5 C-10,{f(-sz*.4)} -4,{f(-sz*.8)} 0,{-sz} C4,{f(-sz*.8)} 10,{f(-sz*.4)} 8,5 C3,9 -3,9 -8,5 Z',('#8FB07C','#7FA26E','#A3C08E')[(i+row)%3],'#54764C',1.2)+P(f'M0,{-sz} l0,-3','none','#7A5F88',1.8)+'</g>'
+    return f'<g transform="translate({x} {y}) scale({s})">{o}</g>'
+def artichoke():
+    up=''
+    for i,(a,L) in enumerate(((-74,104),(74,104),(-54,124),(54,124),(-34,128),(34,128))):
+        o=P(f'M0,0 L0,{f(-L*.94)}','none','#C3D3B4',3.4)
+        for t in(.24,.4,.56,.7,.82):
+            for sd in(-1,1): o+=f'<g transform="translate(0 {f(-L*t)}) rotate({sd*(66-t*22)})">'+P(f'M0,3 C-7,-2 -8,-12 -5,-17 L-8,-22 L-2,-23 L0,-{34-t*12:.0f} L3,-23 L8,-22 L5,-17 C8,-12 7,-2 0,3 Z',('#86A584','#7A9A7A')[i%2],'#5F7F62',.9)+'</g>'
+        up+=f'<g transform="translate(100 {GY}) rotate({a})">{o}{blade(0,-L*.84,0,24,8,"#86A584","#6E8F70",side=False)}</g>'
+    up+=P(f'M100,{GY} C100,180 100,130 100,84 M100,176 C90,150 72,138 62,124 M100,168 C112,144 130,132 140,112','none','#7F9A6A',7)
+    up+=bud(62,104,.8)+bud(141,92,.86,True)+bud(100,56,1.14)
+    return wrap(up,P(f'M94,{GY} C95,{GY+30} 98,{GY+70} 100,{GY+110} C102,{GY+70} 105,{GY+30} 106,{GY} Z','#C9AE82')+roots(100,GY+4,431,7,128,1.3,2))
+def brussels_sprouts():
+    up=''
+    for a,L,W in((-72,64,20),(72,64,20),(-46,78,23),(46,78,23),(-18,80,23),(20,80,23)): up+=f'<g transform="translate(0 {-GY+88})">'+wide_leaf(a,L,W,'#6F9A78','#4B7254','#D5E6C6',int(a+90),0)+'</g>'
+    up+=P(f'M91,{GY+2} C93,170 94,120 95,78 L105,78 C106,120 107,170 109,{GY+2} Z','#B9CC93','#7F9A5C',1.4)
+    r=random.Random(12)
+    for i in range(9):
+        y=GY-12-i*14.4
+        for dx in(-17,0,17):
+            q=(9.6-i*.36)*(1 if dx else 1.02); yy=y+(6 if dx==0 else 0)+r.uniform(-1.5,1.5); up+=f'<g transform="translate({f(100+dx*(1-i*.02))} {f(yy)}) scale({f(q/10)})">'+P('M0,10 C-11,9 -12,-7 0,-11 C12,-7 11,9 0,10 Z',('#8FBA68','#A3C97C','#7FAB5C')[(i+dx)%3],'#55803A',1.1)+P('M0,10 C-5,3 -4,-6 0,-11 M0,10 C6,2 6,-4 3,-9 M-8,4 C-4,0 -3,-5 -4,-9','none','#D6EABB',1.1)+'</g>'
+    return wrap(up,roots(100,GY,441,8,118,1.25))
+def green_beans():
+    up=twinepole(100,14,GY)+P('M100,230 C78,208 122,190 100,164 C78,140 122,118 100,92 C80,70 118,54 100,28','none','#6C8C48',3.8)
+    for a in((92,206,-80,.8),(108,182,74,.84),(90,144,-74,.94),(108,118,76,.94),(92,78,-64,.84),(104,46,48,.7),(100,32,-18,.56)): up+=trif(*a)
+    def pod(x,y,rot,L,c): return f'<g transform="translate({x} {y}) rotate({rot})">'+P('M0,-10 L0,1','none','#6C8C48',2)+P(f'M-3.6,0 C-6,{f(L*.3)} -5,{f(L*.75)} 1,{L} C5,{f(L*.75)} 5,{f(L*.3)} 3.6,0 Z',c,'#4F7A35',1)+P(f'M-1.4,5 C-3,{f(L*.35)} -2.4,{f(L*.7)} 0,{f(L*.88)}','none','#C6E09A',1.5)+'</g>'
+    for a in((72,150,8,64,'#7FB050'),(80,152,2,58,'#6FA341'),(126,124,-8,66,'#7FB050'),(134,126,-14,58,'#8DBB5C'),(118,128,0,54,'#6FA341'),(70,88,8,44,'#7FB050'),(128,184,-8,42,'#8DBB5C')): up+=pod(*a)
+    up+=flower(80,108,.72,'#F3ECF1')+flower(122,70,.66,'#F3ECF1')
+    r=random.Random(14); nod=''.join(f'<circle cx="{f(100+r.uniform(-44,44)*(.4+q/9))}" cy="{f(GY+22+q*11)}" r="{f(r.uniform(2.8,4.6))}" fill="#D09A92"></circle>' for q in range(8))
+    return wrap(up,roots(100,GY,451,7,132,1.2)+nod)
+def spoon(rot,L,W,stem,c,d,v,sw=9):
+    """a thick pale stalk that opens into a rounded leaf"""
+    return f'<g transform="translate(100 {GY-2}) rotate({rot})">'+P(f'M{-sw},0 C{-sw*1.15:.1f},{f(-L*.2)} {f(-sw*.5)},{f(-L*.4)} -2.4,{f(-L*.56)} L2.4,{f(-L*.56)} C{f(sw*.5)},{f(-L*.4)} {sw*1.15:.1f},{f(-L*.2)} {sw},0 Z',stem,d,1)+P(f'M0,{f(-L*.36)} C{f(-W*.9)},{f(-L*.36)} {f(-W*1.1)},{f(-L*.86)} 0,{-L} C{f(W*1.1)},{f(-L*.86)} {f(W*.9)},{f(-L*.36)} 0,{f(-L*.36)} Z',c,d,1.3)+P(f'M-2.6,{f(-L*.36)} L0,{f(-L*.9)} L2.6,{f(-L*.36)} Z',stem)+P(' '.join(f'M0,{f(-L*t)} Q{f(k*W*.4)},{f(-L*(t+.05))} {f(k*W*.7)},{f(-L*(t+.13))}' for t in(.46,.58,.7) for k in(-1,1)),'none',v,1.6)+'</g>'
+def bok_choy():
+    up=''.join(spoon(a,L,W,'#F1F4E4',*(('#4F8A3E','#38692C','#DCEBC4') if i%2 else ('#5F9A4A','#3F7232','#DCEBC4')),sw=11) for i,(a,L,W) in enumerate(((-62,118,29),(62,118,29),(-42,142,31),(42,142,31),(-21,158,31),(21,158,31),(0,162,31))))
+    up+=P(f'M72,{GY-30} C68,{GY-6} 82,{GY+8} 100,{GY+8} C118,{GY+8} 132,{GY-6} 128,{GY-30} C120,{GY-14} 112,{GY-6} 100,{GY-4} C88,{GY-6} 80,{GY-14} 72,{GY-30} Z','#F8F9EF','#B9CF98',1.3)
+    return wrap(up,roots(100,GY+6,461,9,104,1.35,1.4))
+def parsnip():
+    up=''
+    for a,L in((-48,112),(46,116),(-27,146),(25,150),(-7,164),(9,158)):
+        o=P(f'M0,0 L0,{f(-L*.92)}','none','#8DB45F',3.4)
+        for t in(.44,.62,.78):
+            for sd in(-1,1): o+=f'<g transform="translate(0 {f(-L*t)}) rotate({sd*66}) scale({f(1.02-t*.4)})">'+P('M0,2 C-7,-1 -11,-8 -9,-14 L-13,-18 L-8,-22 L-9,-28 L-3,-29 L0,-37 L3,-29 L9,-28 L8,-22 L13,-18 L9,-14 C11,-8 7,-1 0,2 Z',GREEN if sd>0 else '#6E9A45',GDK,.8)+P('M0,0 L0,-30 M0,-12 L-7,-18 M0,-12 L7,-18','none',PALE,1)+'</g>'
+        o+=f'<g transform="translate(0 {f(-L*.88)}) scale(.9)">'+P('M0,2 C-7,-1 -11,-8 -9,-14 L-13,-18 L-8,-22 L-9,-28 L-3,-29 L0,-37 L3,-29 L9,-28 L8,-22 L13,-18 L9,-14 C11,-8 7,-1 0,2 Z',GREEN,GDK,.8)+P('M0,0 L0,-30','none',PALE,1)+'</g>'
+        up+=f'<g transform="translate(100 {GY-8}) rotate({a})">{o}</g>'
+    down=P(f'M100,{GY-10} C130,{GY-12} 136,{GY+4} 130,{GY+26} C122,{GY+66} 108,{GY+116} 99,{GY+172} C92,{GY+116} 78,{GY+66} 70,{GY+26} C64,{GY+4} 70,{GY-12} 100,{GY-10} Z','#EBDDB4','#A98F55',1.8)+P(f'M118,{GY-7} C124,{GY+24} 112,{GY+90} 100,{GY+160} C110,{GY+110} 122,{GY+66} 130,{GY+26} C135,{GY+6} 131,{GY-5} 118,{GY-7} Z','#D6C28E')+P(f'M74,{GY+10} h14 M110,{GY+16} h15 M77,{GY+30} h10 M106,{GY+40} h14 M82,{GY+54} h10 M104,{GY+68} h10 M88,{GY+82} h8 M100,{GY+100} h7 M84,{GY-2} C90,{GY+4} 110,{GY+4} 116,{GY-2}','none','#A98F55',1.3)
+    hair=P(f'M74,{GY+42} q-14,8 -22,22 M124,{GY+50} q13,10 18,26 M82,{GY+78} q-12,10 -16,24 M112,{GY+94} q11,10 14,22','none',RT,1.2)
+    return wrap(up,hair+down)
+def turnip():
+    up=''
+    for a,L,W in((-52,106,15),(50,108,15),(-32,138,17),(30,140,17),(-11,152,18),(11,148,18)):
+        o=P(f'M0,0 L0,{f(-L*.6)}','none','#B5C98A',4)
+        for t in(.26,.4,.52):
+            for sd in(-1,1): o+=blade(0,-L*t,sd*60,14+t*22,7.5,*((GREEN,GDK) if sd>0 else ('#6E9A45',GREEN)),side=False)
+        up+=f'<g transform="translate(100 {GY-22}) rotate({a})">{o}{blade(0,-L*.52,0,L*.5,W)}</g>'
+    body=f'M100,{GY-28} C146,{GY-28} 158,{GY+2} 148,{GY+28} C138,{GY+50} 112,{GY+56} 104,{GY+68} C101,{GY+84} 100,{GY+104} 98,{GY+130} C97,{GY+104} 97,{GY+84} 94,{GY+68} C86,{GY+56} 62,{GY+50} 52,{GY+28} C42,{GY+2} 54,{GY-28} 100,{GY-28} Z'
+    down=roots(99,GY+90,471,3,50,1.1,1,RT)+P(body,'#F6F1E4','#9A7F8F',1.8)+P(f'M49,{GY+10} C46,{GY-16} 66,{GY-28} 100,{GY-28} C134,{GY-28} 154,{GY-16} 151,{GY+10} C140,{GY+2} 128,{GY+12} 116,{GY+4} C104,{GY-2} 92,{GY+12} 80,{GY+5} C68,{GY} 58,{GY+4} 49,{GY+10} Z','#A35A86')+P(f'M62,{GY-6} C56,{GY+6} 58,{GY+20} 66,{GY+32}','none','#E8CFDD',3.6)+P(f'M78,{GY-20} C90,{GY-15} 110,{GY-15} 122,{GY-20} M96,{GY+84} h6 M96,{GY+98} h5','none','#7E3F66',1.3)
+    return wrap(up,down)
+def chard():
+    up=''
+    for i,(a,L,W,st) in enumerate(((-60,116,24,'#D9A23A'),(60,118,24,'#C23A52'),(-40,150,28,'#C23A52'),(40,150,28,'#E07A3A'),(-19,172,29,'#E8C14A'),(20,172,29,'#D8518A'),(0,180,29,'#C23A52'))):
+        c,d=(('#4F7F3C','#38602C'),('#5F8F45','#44703A'))[i%2]
+        r=random.Random(i+60); N=20; side=lambda sd:[(sd*W*max(0,math.sin(math.pi*(.08+.92*k/N)))**.62*(1.08 if k%2 else .9),-L*(.36+.64*k/N)) for k in range(N+1)]
+        up+=f'<g transform="translate(100 {GY-2}) rotate({a})">'+P(f'M0,{f(-L*.34)} L'+' L'.join(pt(*q) for q in side(-1))+' L'+' L'.join(pt(*q) for q in side(1)[::-1])+' Z',c,d,1.4)+P(f'M-5,0 C-5,{f(-L*.3)} -2.6,{f(-L*.7)} 0,{f(-L*.94)} C2.6,{f(-L*.7)} 5,{f(-L*.3)} 5,0 Z',st)+P(' '.join(f'M0,{f(-L*t)} Q{f(k*W*.36)},{f(-L*(t+.05))} {f(k*W*.72)},{f(-L*(t+.15))}' for t in(.44,.56,.68,.79) for k in(-1,1)),'none',st,1.8)+'</g>'
+    return wrap(up,P(f'M86,{GY-6} C86,{GY+26} 95,{GY+70} 99,{GY+112} C103,{GY+70} 114,{GY+26} 114,{GY-6} Z','#D9B98A','#9A7443',1.4)+roots(100,GY+30,481,6,92,1.15,1.3))
+def arugula():
+    up=''
+    def lobes(rot,L,c,d):
+        o=P(f'M0,0 L0,{f(-L*.94)}','none','#9CBB72',2.6)
+        for t,k in((.3,.5),(.45,.72),(.6,.92)):
+            for sd in(-1,1): o+=f'<g transform="translate(0 {f(-L*t)}) rotate({sd*62}) scale({k})">'+P('M0,4 C-7,2 -9,-8 -7,-15 C-6,-22 6,-22 7,-15 C9,-8 7,2 0,4 Z',c)+'</g>'
+        return f'<g transform="translate(100 {GY-2}) rotate({rot})">{o}'+P(f'M0,{f(-L*.6)} C-14,{f(-L*.64)} -17,{f(-L*.86)} -9,{f(-L*.96)} C-4,{f(-L*1.02)} 4,{f(-L*1.02)} 9,{f(-L*.96)} C17,{f(-L*.86)} 14,{f(-L*.64)} 0,{f(-L*.6)} Z',c,d,.8)+P(f'M0,{f(-L*.3)} L0,{f(-L*.95)} M0,{f(-L*.74)} L-7,{f(-L*.84)} M0,{f(-L*.74)} L7,{f(-L*.84)}','none',PALE,1.2)+'</g>'
+    for i,(a,L) in enumerate(((-74,84),(74,84),(-52,104),(52,106),(-31,118),(31,118),(-10,122))): up+=lobes(a,L,*(('#5F8F45','#44703A') if i%2 else ('#6FA04E','#4F7F3C')))
+    up+=P(f'M102,{GY-2} C104,170 106,110 108,58 M105,130 C114,116 122,104 128,90 M104,150 C94,132 88,118 82,104','none','#8DB45F',2.8)
+    def fl(x,y,s): return f'<g transform="translate({x} {y}) scale({s})">'+''.join(f'<g transform="rotate({q})">'+P('M0,0 C-7,-5 -7,-15 0,-17 C7,-15 7,-5 0,0 Z','#FBF6E3','#C9B98A',.8)+P('M0,-2 L0,-14 M0,-7 L-3,-12 M0,-7 L3,-12','none','#7A5F88',.8)+'</g>' for q in(45,135,225,315))+'<circle r="2.2" fill="#C9CF6E"></circle></g>'
+    for a in((108,52,1),(98,62,.8),(119,64,.8),(129,84,.84),(81,98,.84)): up+=fl(*a)
+    return wrap(up,P(f'M97,{GY-2} C98,{GY+34} 99,{GY+66} 100,{GY+98} C101,{GY+66} 102,{GY+34} 103,{GY-2} Z','#D9C197')+roots(100,GY+6,491,6,96,1.1,1.2))
+PL.update({'leek':leek,'daikon':daikon,'artichoke':artichoke,'brussels-sprouts':brussels_sprouts,'green-beans':green_beans,'bok-choy':bok_choy,'parsnip':parsnip,'turnip':turnip,'chard':chard,'arugula':arugula})
+
+
 def smaller(draw,k):
     """scales a wide plant about its soil line so it fits the 200-wide box"""
     return lambda: f'<g transform="translate({f(100-100*k)} {f(GY-GY*k)}) scale({k})">{draw()}</g>'

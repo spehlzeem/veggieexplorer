@@ -15,7 +15,7 @@ npm run dev
 
 | Where | What |
 |---|---|
-| `src/data/storied.ts`, `gardenStories.ts`, `spiceStories.ts` | Plants with a story, a drawing and sources |
+| `src/data/storied.ts`, `gardenStories.ts`, `marketStories.ts`, `orchardStories.ts`, `spiceStories.ts` | Plants with a story, a drawing and sources |
 | `src/data/charts.ts` | The dosha charts the labels come from |
 | `src/data/unwritten.ts` | Plants it recognizes but has no story for yet |
 | `src/data/recipes.ts` | What it guesses is in a salad or a burrito |
@@ -23,7 +23,8 @@ npm run dev
 | `src/lib/parse.ts` | Turns "salad with corn, no onion" into plants |
 | `src/lib/moods.ts` | How a meal moves vata, pitta and kapha |
 | `src/lib/store.ts` | Saves meals in the browser (`localStorage`) |
-| `tools/art/build_art.py` | Draws everything in `src/art` |
+| `tools/art/build_art.py` | Draws the creatures, the vine, vegetables and spices |
+| `tools/art/build_orchard.py` | Draws fruit, herbs, chickpeas and lentils with the same helpers |
 | `docs/research.md` | Evidence, sources and open questions |
 
 ## Add a plant's story

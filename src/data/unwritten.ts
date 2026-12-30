@@ -5,19 +5,13 @@ type Row = [name: string, aliases?: string[], cooked?: Pull, raw?: Pull];
 
 /** On the first chart, but still waiting for a story and a drawing. */
 const CHARTED: Row[] = [
-  ['Artichoke', [], '+--'],
   ['Bitter melon', ['bitter gourd'], '+--'],
-  ['Brussels sprouts', ['brussel sprout'], '+--'],
   ['Burdock', ['burdock root', 'gobo'], '++-'],
-  ['Daikon', ['daikon radish', 'white radish'], '0+-', '++-'],
   ['Dandelion greens', [], '+--'],
-  ['Green beans', ['string bean'], '---'],
   ['Horseradish', [], '++-'],
   ['Jerusalem artichoke', ['sunchoke'], '0--'],
   ['Kohlrabi', [], '++-'],
-  ['Leek', [], '---', '++-'],
   ['Mustard greens', [], '0+-'],
-  ['Parsnip', [], '--+'],
   ['Coconut', ['coconut milk'], '--+'],
   ['Cranberry', [], '++-'],
   ['Grapefruit', [], undefined, '-++'],
@@ -30,7 +24,7 @@ const CHARTED: Row[] = [
 
 /** On the Banyan chart. Fruit is labeled as sweet and ripe, dates and figs as fresh, oats as cooked. */
 const BANYAN_CHARTED: Row[] = [
-  ['Rutabaga', ['swede'], '---'], ['Turnip', [], '++-'], ['Watercress', [], '---'],
+  ['Rutabaga', ['swede'], '---'], ['Watercress', [], '---'],
   ['Blackberry', [], '---'], ['Cherry', [], '---'], ['Raspberry', [], '---'],
   ['Lime', [], '---'], ['Plum', [], '--+'], ['Date', [], '--+'], ['Fig', [], '--+'],
   ['Kidney beans', [], '+-+'], ['Mung beans', [], '---'], ['Pinto beans', [], '+--'],
@@ -45,7 +39,7 @@ const BANYAN_CHARTED: Row[] = [
 /** Counted toward thirty. No dosha label until a source covers all three. */
 const UNCHARTED: Row[] = [
   ['Apricot'],
-  ['Arugula', ['rocket']], ['Bok choy', ['pak choi']], ['Butternut squash'], ['Cassava', ['yuca']], ['Celeriac', ['celery root']], ['Chard', ['swiss chard']],
+  ['Butternut squash'], ['Cassava', ['yuca']], ['Celeriac', ['celery root']],
   ['Collard greens', ['collards']], ['Endive'], ['Jicama'], ['Lotus root'], ['Moringa'], ['Mushroom'], ['Nopales', ['cactus pad']], ['Olive'], ['Plantain'],
   ['Scallion', ['green onion', 'spring onion']], ['Seaweed', ['nori', 'kelp']], ['Shallot'], ['Taro', ['taro root']],
   ['Adzuki beans'], ['Edamame'], ['Lima beans'], ['Soybeans', ['tofu', 'tempeh']], ['White beans', ['cannellini bean', 'navy bean']],

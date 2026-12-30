@@ -192,7 +192,7 @@ Every story now also has a "Look closer" experiment and a kitchen note. About fo
 - Black pepper: pitta may have small amounts. The app calls it mild for pitta.
 - Unwritten fruit is labeled as sweet and ripe, dates and figs as fresh, oats as cooked.
 
-**Not found, and the app says so:** a Chinese medicine nature for zucchini, asparagus, peas, okra and saffron.
+**Not found, and the app says so:** a Chinese medicine nature for shelled peas, okra and saffron. (Zucchini, asparagus and snow peas were found later, at chinesenutrition.org.)
 
 **From general knowledge, still to be sourced**
 - Most "Look closer" experiments. Sourced ones: celery in colored water, red cabbage juice, cauliflower spirals, chili ribs, cinnamon sticks.
@@ -201,3 +201,27 @@ Every story now also has a "Look closer" experiment and a kitchen note. About fo
 - "Pungent" for cumin and mustard seed as a Chinese medicine label comes from a single lookup page or from taste alone.
 - The origin of the word mustard is likely, not settled.
 - How much black pepper helps the body absorb curcumin is disputed, so the turmeric story leaves it out.
+
+---
+
+## 11. Fifth round: orchard, herbs and ten more vegetables (30 December 2026)
+
+**From Codex (pull request 1):** banana, blueberry, strawberry, lemon, orange, grape, mango, pineapple, watermelon, pomegranate, basil, mint, parsley, oregano, rosemary, thyme, sage, dill, chickpeas and lentils. Each story in `orchardStories.ts` links its sources and says where charts disagree.
+
+**Ten vegetables:** leek, daikon, artichoke, Brussels sprouts, green beans, bok choy, parsnip, turnip, chard and arugula, in `marketStories.ts`.
+
+**Dosha labels**
+- Bok choy and chard are read under "leafy greens", which both charts judge as a group. Neither is named.
+- Arugula has no label. Neither chart names it, and it is far more pungent than most greens.
+- Artichoke: a few lists favor it for vata. Both charts used here say to avoid it.
+
+**Safety notes that must stay**
+- Green beans and black beans must be cooked through. Raw or undercooked, they hold a lectin that causes illness (Hong Kong Centre for Food Safety, EFSA).
+- Parsnip leaves and sap can burn skin in sunlight (University of Minnesota).
+
+**Useful source:** https://chinesenutrition.org lists a nature and flavor for most vegetables. It could settle the entries that still rely on secondary lists.
+
+**From general knowledge, still to be sourced**
+- Nutrients for green beans, and nitrates in arugula.
+- The daikon top being sweeter than the tip, and the parsnip's sunken crown.
+- The purple of a turnip marking the part that sat in the light.

@@ -140,8 +140,9 @@ export const FIRST_STORIES: Plant[] = [
       nature: 'Neutral. Sweet.',
       feeds: 'Fiber, protein and folate',
       look: 'Soak one overnight, slip off its skin and open the halves. A tiny folded plant is waiting inside.',
-      kitchen: 'Salt the soaking water. The skins cook up softer and split less.',
+      kitchen: 'Salt the soaking water, so the skins cook up soft. Then boil them hard for at least ten minutes. Undercooked beans can make you ill.',
       sources: [
+        { title: 'Why to cook beans thoroughly, European Food Safety Authority', url: 'https://www.efsa.europa.eu/en/news/lectins-food-undercooked-beans-pose-health-risk-says-efsa' },
         { title: 'Common bean genome study', url: 'https://link.springer.com/10.1186/s13059-017-1190-6' },
         { title: 'New Mexico State on root nodules', url: 'https://pubs.nmsu.edu/_a/A129/' },
         NUTRIENTS,

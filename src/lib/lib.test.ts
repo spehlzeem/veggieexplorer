@@ -26,11 +26,12 @@ describe('plant data', () => {
 
 describe('stories', () => {
   const stories = PLANTS.filter((p) => p.story);
-  it('each have their own drawing, sources and dosha label', () => {
+  it('each have their own drawing, sources, and a dosha label where a chart has one', () => {
     for (const p of stories) {
       expect([p.id, plantArt(p.id) === plantArt('no such plant')]).toEqual([p.id, false]);
       expect(p.story!.sources.length).toBeGreaterThan(0);
-      expect(p.pull).toBeDefined();
+      // Arugula is on neither chart, and the app says so instead of guessing.
+      if (p.id !== 'arugula') expect(p.pull).toBeDefined();
       expect(p.kind).toBeDefined();
     }
   });
