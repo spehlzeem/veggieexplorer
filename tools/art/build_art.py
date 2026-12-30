@@ -231,32 +231,50 @@ def eyes(b,pts,r,ink=INK,up=False):
     o+=f'<g class="calm">'+''.join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r*.72)}" fill="{ink}"></circle><circle cx="{f(x+r*.24)}" cy="{f(y-r*.24)}" r="{f(r*.24)}" fill="#fff"></circle>' for x,y in pts)+'</g>'
     o+=f'<g class="awake">'+''.join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r*1.3)}" fill="#fff" stroke="{ink}" stroke-width="2"></circle><circle cx="{f(x)}" cy="{f(y)}" r="{f(r*.66)}" fill="{ink}"></circle>' for x,y in pts)+'</g>'
     return o
-def svgc(b,body,label): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 210" aria-hidden="true"><g class="breathe">{body}</g></svg>'
-def vata(b='cv'):
-    strands=''.join(P(d,'none',c,w) for d,c,w in[
-     ('M86,116 C58,112 40,86 14,92 C-4,97 0,118 14,114 C24,111 18,102 12,105',TW,4),('M86,124 C56,130 44,108 22,124 C6,136 14,152 26,146 C34,141 27,134 22,138',TWD,2.6),('M90,130 C66,146 50,136 34,152 C22,164 32,178 42,171',TW,3),('M90,110 C66,96 60,72 38,64 C24,60 18,74 28,78',TWL,4)])
-    gust=f'<g class="awake">'+P('M10,44 C40,26 76,34 92,24 M150,186 C172,192 196,182 210,190 M-8,176 C14,166 30,190 58,184','none',TW,2.4)+''.join(f'<g transform="translate({x} {y}) rotate({r})">'+P('M0,0 L0,14 M0,0 L-7,-6 M0,0 L0,-9 M0,0 L7,-6 M0,0 L-9,0 M0,0 L9,0','none',TWD,1.3)+'</g>' for x,y,r in((52,16,20),(206,30,-24),(206,140,30)))+'</g>'
+def g(cls,body): return f'<g class="{cls}">{body}</g>'
+def svgc(body): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 210" aria-hidden="true">{body}</svg>'
+def look(pts,r): return g('blink',eyes('',pts,r))
+
+# Each creature is a small puppet. A "pose-" group settles into a position for the mood and
+# eases there when the mood changes. The group inside it carries the looping movement.
+# src/creatures.css does the moving; joints are listed there as transform origins.
+def vata(b=''):
+    """a bird made of loose twine: every strand of its tail blows on its own"""
+    strands=''.join(g(f'strand strand-{i+1}',P(d,'none',c,w)) for i,(d,c,w) in enumerate((
+     
+     ('M86,116 C58,112 40,86 14,92 C-4,97 0,118 14,114 C24,111 18,102 12,105',TW,4),('M86,124 C56,130 44,108 22,124 C6,136 14,152 26,146 C34,141 27,134 22,138',TWD,2.6),('M90,130 C66,146 50,136 34,152 C22,164 32,178 42,171',TW,3),('M90,110 C66,96 60,72 38,64 C24,60 18,74 28,78',TWL,4))))
+    gusts=''.join(g(f'gust gust-{i+1}',P(d,'none',TW,2.4,'pathLength="100"')) for i,d in enumerate(('M10,44 C40,26 76,34 92,24','M150,186 C172,192 196,182 210,190','M-8,176 C14,166 30,190 58,184','M120,14 C146,4 172,12 204,2')))
+    fluff=P('M0,0 L0,14 M0,0 L-7,-6 M0,0 L0,-9 M0,0 L7,-6 M0,0 L-9,0 M0,0 L9,0','none',TWD,1.3)
+    seeds=''.join(f'<g transform="translate({x} {y})">{g(f"seed seed-{i+1}",fluff)}</g>' for i,(x,y) in enumerate(((52,16),(206,30),(206,140))))
+    legs=P('M122,146 L120,184 M120,184 l-9,5 M120,184 l10,5 M120,184 l1,7 M142,143 C146,156 138,164 146,172 l9,1 M146,172 l4,8','none',TWD,2.4)
     body=P('M84,118 C84,82 118,66 142,72 C168,78 178,104 164,128 C150,152 106,154 84,118 Z','#F3E8D3',TWD,2.2)
     wing=P('M96,112 C108,92 138,92 150,110 C140,112 142,120 132,122 C126,128 120,126 114,132 C104,132 96,124 96,112 Z',TWL,TWD,1.8)+P('M106,112 C116,104 128,104 138,108 M108,120 C116,114 124,114 130,116','none',TWD,1.4)
-    head=P('M134,74 C132,46 164,36 180,54 C190,66 184,86 168,90 C152,94 138,88 134,74 Z','#F3E8D3',TWD,2.2)+P('M183,62 L206,68 L183,75 Z',TW,TWD,1.6)+P('M152,46 C144,28 156,14 168,22 C174,28 164,34 162,28 M160,43 C164,30 178,24 184,34','none',TWD,2.4)
-    legs=P('M122,146 L120,184 M120,184 l-9,5 M120,184 l10,5 M120,184 l1,7 M142,143 C146,156 138,164 146,172 l9,1 M146,172 l4,8','none',TWD,2.4)
-    return svgc(b,strands+gust+legs+body+wing+head+eyes(b,[(166,64)],6.4),'Vata, a bird made of loose twine and wind')
-def pitta(b='cp'):
-    def flame(c,s): return f'<g transform="translate(100 184) rotate(-24) scale({f(s)})">'+P('M0,0 C-42,-6 -52,-46 -34,-74 C-32,-60 -24,-58 -22,-64 C-30,-92 -8,-104 -2,-128 C6,-108 26,-96 22,-68 C30,-70 30,-78 30,-84 C46,-60 38,-8 0,0 Z',c)+'</g>'
-    tail=f'<g class="tail"><g class="flicker">'+flame(RUST,1)+flame(EMB,.74)+flame(FLM,.44)+'</g></g>'
-    sparks=f'<g class="awake">'+''.join(P(f'M{x},{y} c-5,-6 -3,-12 1,-17 c5,6 6,12 -1,17 Z',c) for x,y,c in((22,52,EMB),(92,34,EMB),(8,96,RUST),(196,44,EMB),(108,58,FLM)))+'</g>'
+    head=P('M134,74 C132,46 164,36 180,54 C190,66 184,86 168,90 C152,94 138,88 134,74 Z','#F3E8D3',TWD,2.2)+P('M183,62 L206,68 L183,75 Z',TW,TWD,1.6)
+    crest=P('M152,46 C144,28 156,14 168,22 C174,28 164,34 162,28 M160,43 C164,30 178,24 184,34','none',TWD,2.4)
+    return svgc(g('weather',gusts+seeds)+g('pose-legs',legs)+g('pose-body',g('hop',strands+body+g('wing',wing)+g('pose-head',g('head',g('crest',crest)+head+look([(166,64)],6.4))))))
+def pitta(b=''):
+    """a fox whose tail is a fire: three flames that never move together"""
+    def flame(c,s,n): return g(f'flame flame-{n}',f'<g transform="translate(100 184) rotate(-24) scale({f(s)})">'+P('M0,0 C-42,-6 -52,-46 -34,-74 C-32,-60 -24,-58 -22,-64 C-30,-92 -8,-104 -2,-128 C6,-108 26,-96 22,-68 C30,-70 30,-78 30,-84 C46,-60 38,-8 0,0 Z',c)+'</g>')
+    tail=g('pose-tail',flame(RUST,1,1)+flame(EMB,.74,2)+flame(FLM,.44,3))
+    sparks=''.join(f'<g transform="translate({x} {y})">{g(f"spark spark-{i+1}",P("M0,0 c-5,-6 -3,-12 1,-17 c5,6 6,12 -1,17 Z",c))}</g>' for i,(x,y,c) in enumerate(((30,96,EMB),(62,70,FLM),(16,132,RUST),(84,52,EMB),(48,44,FLM))))
     body=P('M98,190 C84,150 100,112 134,108 C166,110 182,150 172,190 Z',RUST)+P('M120,190 C114,160 122,134 138,130 C154,136 160,162 154,190 Z','#F3E1C2')+P('M112,190 C110,182 118,178 124,182 L126,190 Z M148,190 C148,182 156,178 162,182 L164,190 Z','#6E3318')
-    head=P('M100,42 L108,84 L132,68 Z M172,42 L164,84 L140,68 Z',RUST)+P('M106,54 L112,80 L124,70 Z M166,54 L160,80 L148,70 Z','#6E3318')+P('M98,92 C98,66 118,60 136,60 C154,60 174,66 174,92 C172,108 152,116 142,130 C139,134 133,134 130,130 C120,116 100,108 98,92 Z',RUST)+P('M98,92 C112,92 126,102 136,130 C146,102 160,92 174,92 C172,108 152,116 142,130 C139,134 133,134 130,130 C120,116 100,108 98,92 Z','#F3E1C2')+P('M136,60 C130,70 132,80 136,86 C140,80 142,70 136,60 Z',FLM)+P('M130,124 C132,121 140,121 142,124 C141,129 138,131 136,131 C134,131 131,129 130,124 Z',INK)
-    return svgc(b,tail+sparks+body+head+eyes(b,[(117,94),(155,94)],6),'Pitta, a fox with a tail of flame')
-def kapha(b='ck'):
+    left=P('M100,42 L108,84 L132,68 Z',RUST)+P('M106,54 L112,80 L124,70 Z','#6E3318')
+    right=P('M172,42 L164,84 L140,68 Z',RUST)+P('M166,54 L160,80 L148,70 Z','#6E3318')
+    face=P('M98,92 C98,66 118,60 136,60 C154,60 174,66 174,92 C172,108 152,116 142,130 C139,134 133,134 130,130 C120,116 100,108 98,92 Z',RUST)+P('M98,92 C112,92 126,102 136,130 C146,102 160,92 174,92 C172,108 152,116 142,130 C139,134 133,134 130,130 C120,116 100,108 98,92 Z','#F3E1C2')+P('M136,60 C130,70 132,80 136,86 C140,80 142,70 136,60 Z',FLM)+P('M130,124 C132,121 140,121 142,124 C141,129 138,131 136,131 C134,131 131,129 130,124 Z',INK)
+    return svgc(tail+g('weather',sparks)+g('chest',body)+g('pose-head',g('head',g('ear ear-left',left)+g('ear ear-right',right)+face+look([(117,94),(155,94)],6))))
+def kapha(b=''):
+    """a tortoise carrying a hill: earth above, water below, and no hurry at all"""
     pool=f'<ellipse cx="110" cy="190" rx="104" ry="11" fill="#C9D8CC"></ellipse>'+P('M26,189 h32 M150,194 h40','none','#8FA89A',1.8)
-    legs=P('M58,160 C54,176 54,184 58,189 L82,189 C86,180 84,168 82,160 Z M126,160 C124,176 124,184 128,189 L152,189 C156,180 154,168 150,160 Z','#8A6B45',TWD,1.6)+P('M30,164 C18,166 10,172 6,180 C18,180 28,176 38,170 Z','#8A6B45')
+    rings=''.join(g(f'ring ring-{i+1}','<ellipse cx="110" cy="190" rx="100" ry="10.5" fill="none" stroke="#8FA89A" stroke-width="1.8"></ellipse>') for i in range(2))
+    leg='M0,0 C-4,16 -4,24 0,29 L24,29 C28,20 26,8 24,0 Z'
+    legs=''.join(g(f'leg leg-{i+1}',f'<g transform="translate({x} 160)">{P(leg,"#8A6B45",TWD,1.6)}</g>') for i,x in enumerate((58,127)))
+    tail=g('stub',P('M30,164 C18,166 10,172 6,180 C18,180 28,176 38,170 Z','#8A6B45'))
     head=P('M146,150 C152,126 160,112 180,108 C202,104 216,118 214,134 C212,150 196,154 184,154 C174,166 158,170 146,166 Z','#A68557',TWD,1.8)+P('M192,143 C198,147 206,146 211,141','none',INK,2.2)
     shell=P('M24,166 C18,104 58,68 96,68 C138,68 166,108 160,166 C120,176 62,176 24,166 Z',"#6B4A2E",INK,2)+P('M30,146 C70,136 116,136 158,146 M40,120 C74,110 114,110 148,120 M96,70 C92,100 92,140 94,170 M62,84 C54,110 52,140 56,170 M130,86 C136,112 138,140 134,168','none','#A07A4E',1.8)
     moss=P('M42,104 C48,78 74,64 96,64 C118,64 142,80 148,104 C140,98 136,106 128,99 C122,94 116,104 108,97 C100,92 94,103 86,97 C78,92 72,104 64,98 C56,94 50,104 42,104 Z',GREEN)+P('M52,94 C62,78 78,70 96,70','none',LG,2.4)
-    fern=blade(96,68,-6,34,7,side=False)+blade(92,69,-42,26,6,side=False)+blade(100,69,34,28,6,side=False)+blade(74,74,-26,17,5,side=False)+blade(122,76,24,18,5,side=False)
-    drops=f'<g class="awake">'+''.join(P(f'M{x},{y} c-6,8 -5,14 0,14 c5,0 6,-6 0,-14 Z','#9DB8AB') for x,y in((18,112),(40,60),(168,82),(6,140),(150,58)))+P('M10,204 h48 M96,206 h70 M184,203 h26','none','#8FA89A',2.4)+'</g>'
-    return svgc(b,pool+legs+head+shell+moss+fern+drops+eyes(b,[(192,127)],6),'Kapha, a tortoise carrying a mossy hill above a pool')
+    fern=''.join(g(f'fern fern-{i+1}',blade(*a,side=False)) for i,a in enumerate(((96,68,-6,34,7),(92,69,-42,26,6),(100,69,34,28,6),(74,74,-26,17,5),(122,76,24,18,5))))
+    drops=''.join(f'<g transform="translate({x} {y})">{g(f"drop drop-{i+1}",P("M0,0 c-6,8 -5,14 0,14 c5,0 6,-6 0,-14 Z","#9DB8AB"))}</g>' for i,(x,y) in enumerate(((22,122),(44,70),(150,72),(166,104),(96,34))))
+    return svgc(pool+rings+g('pose-legs',legs)+g('pose-body',g('sway-body',tail+g('pose-head',g('head',head+look([(192,127)],6)))+g('shell',shell+moss+fern)))+g('weather',drops))
 CR=dict(V=vata,P=pitta,K=kapha)
 
 def seedling():
@@ -699,9 +717,10 @@ def smaller(draw,k):
     return lambda: f'<g transform="translate({f(100-100*k)} {f(GY-GY*k)}) scale({k})">{draw()}</g>'
 for name,k in(('zucchini',.8),('cauliflower',.86),('sweet-potato',.9),('kale',.9)): PL[name]=smaller(PL[name],k)
 
-def vine(pts,w,h,s,rw,seed=8,n=30,start=.7,end=.35):
+def vine(pts,w,h,s,rw,seed=8,n=30,start=.7,end=.35,at=None):
     """a rope with n knots, and for each knot the stem and leaves that grow over it"""
     r=random.Random(seed); path=Path(pts); gap=path.len/(n-1+start+end); K=[gap*(start+i) for i in range(n)]
+    if at: K=[path.L[min(range(len(path.p)),key=lambda j:math.dist(path.p[j],q))] for q in at]
     def stem(a,b):
         q=[]; m=int((b-a)/5)+1
         for i in range(m+1):
@@ -737,7 +756,15 @@ if __name__=='__main__':
     for k,draw in PL.items(): save(f'plants/{k}.svg',f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" aria-hidden="true">{draw()}</svg>')
     for k,draw in(('vata',vata),('pitta',pitta),('kapha',kapha)): save(f'creatures/{k}.svg',draw(k))
     wide=[(-20,30),(130,54),(270,30),(400,54),(540,30),(680,54),(810,30),(950,54),(1080,30),(1200,50),(1310,34)]
-    narrow=[(-14,34),(60,52),(130,34),(205,56),(290,36),(352,60),(362,104),(310,128),(230,120),(150,142),(70,124),(28,156),(44,204),(120,222),(200,208),(290,232),(404,212)]
+    narrow=[(-6,14),(50,22),(110,13),(170,22),(230,13),(290,22),(345,13),(396,18)]
     save('vine-wide.json',json.dumps(vine(wide,1280,104,.6,4),separators=(',',':')))
-    save('vine-narrow.json',json.dumps(vine(narrow,390,250,.52,3.6),separators=(',',':')))
+    save('vine-narrow.json',json.dumps(vine(narrow,390,56,.3,2.2),separators=(',',':')))
+    # the week page: every knot sits where its plant's name can be read
+    row=lambda y,a,b,n=6,am=9:[(a+(b-a)*i/n,y+(am if i%2 else -am)) for i in range(n+1)]
+    big=[(-24,64)]+row(74,60,1140)+[(1236,120),(1250,190),(1200,262)]+row(290,1110,130)+[(44,340),(28,410),(76,482)]+row(508,150,1200)+[(1310,520)]
+    bigat=[(86+118*i,74) for i in range(10)]+[(1140-114*i,290) for i in range(10)]+[(150+116*i,508) for i in range(10)]
+    save('vine-week-wide.json',json.dumps(vine(big,1280,650,1.08,6,seed=21,at=bigat),separators=(',',':')))
+    small=[(-14,46)]+row(50,30,330,4,5)+[(376,84),(372,128)]+row(166,330,50,4,5)+[(14,200),(16,246)]+row(284,60,330,4,5)+[(378,318),(374,364)]+row(402,330,50,4,5)+[(14,436),(16,482)]+row(520,60,330,4,5)+[(378,554),(374,600)]+row(638,330,40,4,5)+[(-14,640)]
+    smallat=[p for j in range(6) for p in [((40+72*i) if j%2==0 else (330-70*i),50+118*j) for i in range(5)]]
+    save('vine-week-narrow.json',json.dumps(vine(small,390,730,.7,4,seed=21,at=smallat),separators=(',',':')))
     save('soil.svg',soil())

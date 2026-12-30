@@ -1,0 +1,169 @@
+/* The three creatures. tools/art/build_art.py draws them as puppets; this file moves them.
+   A "pose" is where a part rests in a mood, and it eases there when the mood changes.
+   The loops say what each one is made of: wind darts, fire licks and jumps, earth and water take their time. */
+.creature { display: block; width: 100%; }
+.creature svg { display: block; width: 100%; height: auto; overflow: visible; }
+.creature [class^='pose-'] { transition: transform 0.9s var(--grow); }
+.creature .weather { opacity: 0; transition: opacity 0.5s; }
+.creature:is([data-mood='restless'], [data-mood='awake']) .weather { opacity: 1; }
+.creature :is(.asleep, .calm, .awake) { opacity: 0; transition: opacity 0.2s; }
+.creature[data-mood='asleep'] .asleep,
+.creature[data-mood='calm'] .calm,
+.creature:is([data-mood='restless'], [data-mood='awake']) .awake { opacity: 1; }
+.blink { transform-box: fill-box; transform-origin: center; }
+.creature:not([data-mood='asleep']) .blink { animation: blink 5.3s linear infinite; }
+/* Nothing moves while it is out of sight. */
+.creature[data-still] * { animation-play-state: paused !important; }
+
+/* Vata, the wind. Light, dry, quick: it looks in darts and holds, and its tail is never still. */
+.strand, .hop, .pose-body, .pose-legs { transform-origin: 88px 120px; }
+[data-creature='vata'] .pose-body, [data-creature='vata'] .hop, [data-creature='vata'] .pose-legs { transform-origin: 132px 190px; }
+[data-creature='vata'] .strand { animation: stream 2.6s ease-in-out infinite alternate; }
+[data-creature='vata'] .strand-2 { animation-duration: 3.3s; animation-delay: -1.1s; }
+[data-creature='vata'] .strand-3 { animation-duration: 2.1s; animation-delay: -0.6s; }
+[data-creature='vata'] .strand-4 { animation-duration: 3.9s; animation-delay: -2.4s; }
+[data-creature='vata'] .wing { transform-origin: 104px 114px; }
+[data-creature='vata'] :is(.head, .pose-head) { transform-origin: 148px 88px; }
+[data-creature='vata'] .crest { transform-origin: 156px 46px; animation: crest 1.7s ease-in-out infinite alternate; }
+[data-creature='vata'] .head { animation: dart 5.2s linear infinite; }
+[data-creature='vata'][data-mood='asleep'] .pose-body { transform: translateY(21px); }
+[data-creature='vata'][data-mood='asleep'] .pose-legs { transform: scaleY(0.42); }
+[data-creature='vata'][data-mood='asleep'] .pose-head { transform: translate(-15px, 17px) rotate(40deg); }
+[data-creature='vata'][data-mood='asleep'] .head { animation: none; }
+[data-creature='vata'][data-mood='asleep'] .hop { animation: breathe 3.2s ease-in-out infinite alternate; }
+[data-creature='vata'][data-mood='asleep'] .strand { animation-name: droop; animation-duration: 5s; }
+[data-creature='vata']:is([data-mood='restless'], [data-mood='awake']) :is(.hop, .pose-legs) { animation: hop 2.2s infinite; }
+[data-creature='vata']:is([data-mood='restless'], [data-mood='awake']) .wing { animation: flap 2.2s infinite; }
+[data-creature='vata']:is([data-mood='restless'], [data-mood='awake']) .head { animation-duration: 2.6s; }
+[data-creature='vata']:is([data-mood='restless'], [data-mood='awake']) .strand { animation-name: whip; animation-duration: 0.62s; }
+[data-creature='vata']:is([data-mood='restless'], [data-mood='awake']) .strand-2 { animation-duration: 0.83s; }
+[data-creature='vata']:is([data-mood='restless'], [data-mood='awake']) .strand-4 { animation-duration: 0.97s; }
+.seed { transform-box: fill-box; transform-origin: center; animation: drift 5.6s linear infinite; }
+.seed-2 { animation-delay: -2.1s; }
+.seed-3 { animation-delay: -3.9s; }
+
+/* Pitta, the fire. Three flames that never agree, ears that catch everything, eyes on dinner. */
+[data-creature='pitta'] :is(.flame, .pose-tail) { transform-origin: 100px 184px; }
+[data-creature='pitta'] .pose-tail { transition: transform 0.9s var(--grow); transform: scale(0.84); }
+[data-creature='pitta'] .flame-1 { animation: lick 1.13s ease-in-out infinite alternate; }
+[data-creature='pitta'] .flame-2 { animation: lick 0.79s ease-in-out -0.3s infinite alternate-reverse; }
+[data-creature='pitta'] .flame-3 { animation: lick 0.57s ease-in-out -0.2s infinite alternate; }
+[data-creature='pitta'] :is(.chest) { transform-origin: 136px 190px; animation: breathe 2.6s ease-in-out infinite alternate; transition: transform 0.9s; }
+[data-creature='pitta'] :is(.head, .pose-head) { transform-origin: 136px 128px; }
+[data-creature='pitta'] .head { animation: tilt 6.4s ease-in-out infinite; }
+[data-creature='pitta'] .ear-left { transform-origin: 118px 78px; animation: twitch 4.7s infinite; }
+[data-creature='pitta'] .ear-right { transform-origin: 154px 78px; animation: twitch 6.1s -2s infinite reverse; }
+[data-creature='pitta'][data-mood='asleep'] .pose-tail { transform: translate(-4px, 2px) scale(0.52); }
+[data-creature='pitta'][data-mood='asleep'] .flame { animation-name: ember; animation-duration: 3.4s; }
+[data-creature='pitta'][data-mood='asleep'] .pose-head { transform: translate(5px, 36px) rotate(7deg); }
+[data-creature='pitta'][data-mood='asleep'] .head { animation: breathe-head 3.4s ease-in-out infinite alternate; }
+[data-creature='pitta'][data-mood='asleep'] .chest { animation-duration: 3.4s; }
+[data-creature='pitta']:is([data-mood='restless'], [data-mood='awake']) .pose-tail { transform: scale(1.16) rotate(-5deg); }
+[data-creature='pitta']:is([data-mood='restless'], [data-mood='awake']) .pose-head { transform: translateY(-5px); }
+[data-creature='pitta']:is([data-mood='restless'], [data-mood='awake']) .flame-1 { animation-duration: 0.52s; }
+[data-creature='pitta']:is([data-mood='restless'], [data-mood='awake']) .flame-2 { animation-duration: 0.37s; }
+[data-creature='pitta']:is([data-mood='restless'], [data-mood='awake']) .flame-3 { animation-duration: 0.29s; }
+[data-creature='pitta']:is([data-mood='restless'], [data-mood='awake']) .head { animation: snap 3.1s infinite; }
+[data-creature='pitta']:is([data-mood='restless'], [data-mood='awake']) .chest { animation-duration: 0.8s; }
+.spark { animation: rise 1.9s ease-out infinite; }
+.spark-2 { animation-delay: -0.5s; }
+.spark-3 { animation-delay: -1.1s; }
+.spark-4 { animation-delay: -1.5s; }
+.spark-5 { animation-delay: -0.8s; }
+
+/* Kapha, earth and water. The hill breathes, the ferns nod, the pool answers a moment later. */
+[data-creature='kapha'] :is(.pose-body, .sway-body, .shell) { transform-origin: 92px 176px; }
+[data-creature='kapha'] .shell { animation: hill 4.6s ease-in-out infinite alternate; }
+[data-creature='kapha'] :is(.head, .pose-head) { transform-origin: 150px 158px; }
+[data-creature='kapha'] .head { animation: reach 11s ease-in-out infinite; }
+[data-creature='kapha'] .stub { transform-origin: 38px 168px; animation: wag 5.5s ease-in-out infinite alternate; }
+[data-creature='kapha'] .pose-legs { transform-origin: 105px 190px; }
+.leg-1 { transform-origin: 70px 162px; }
+.leg-2 { transform-origin: 139px 162px; }
+.fern { animation: nod 4.2s ease-in-out infinite alternate; }
+.fern-1 { transform-origin: 96px 68px; }
+.fern-2 { transform-origin: 92px 69px; animation-delay: -1.3s; }
+.fern-3 { transform-origin: 100px 69px; animation-delay: -2.2s; }
+.fern-4 { transform-origin: 74px 74px; animation-delay: -0.7s; }
+.fern-5 { transform-origin: 122px 76px; animation-delay: -3s; }
+.ring { transform-origin: 110px 190px; animation: ripple 7s ease-out infinite; }
+.ring-2 { animation-delay: -3.5s; }
+[data-creature='kapha'][data-mood='asleep'] .pose-body { transform: translateY(13px); }
+[data-creature='kapha'][data-mood='asleep'] .pose-legs { transform: scaleY(0.5); }
+[data-creature='kapha'][data-mood='asleep'] .pose-head { transform: translate(-22px, 7px) scale(0.95); }
+[data-creature='kapha'][data-mood='asleep'] .head { animation: breathe-head 6s ease-in-out infinite alternate; }
+[data-creature='kapha'][data-mood='asleep'] .shell { animation-duration: 6s; }
+[data-creature='kapha'][data-mood='asleep'] .ring { animation-duration: 12s; }
+[data-creature='kapha']:is([data-mood='restless'], [data-mood='awake']) .pose-head { transform: rotate(-9deg) translateX(5px); }
+[data-creature='kapha']:is([data-mood='restless'], [data-mood='awake']) .sway-body { animation: trudge 2.4s ease-in-out infinite; }
+[data-creature='kapha']:is([data-mood='restless'], [data-mood='awake']) .leg-1 { animation: step 2.4s infinite; }
+[data-creature='kapha']:is([data-mood='restless'], [data-mood='awake']) .leg-2 { animation: step 2.4s -1.2s infinite; }
+[data-creature='kapha']:is([data-mood='restless'], [data-mood='awake']) .fern { animation-duration: 1.2s; }
+[data-creature='kapha']:is([data-mood='restless'], [data-mood='awake']) .ring { animation-duration: 2.4s; }
+[data-creature='kapha']:is([data-mood='restless'], [data-mood='awake']) .ring-2 { animation-delay: -1.2s; }
+.drop { animation: fall 2.4s ease-in infinite; }
+.drop-2 { animation-delay: -0.9s; }
+.drop-3 { animation-delay: -1.7s; }
+.drop-4 { animation-delay: -0.4s; }
+.drop-5 { animation-delay: -1.3s; }
+
+/* Half the meal or more: past restless, and each one shows it. */
+[data-creature='vata'][data-mood='awake'] .pose-body { transform: translate(4px, -13px) rotate(-4deg); }
+[data-creature='vata'][data-mood='awake'] .hop { animation: flutter 1.3s ease-in-out infinite alternate; }
+[data-creature='vata'][data-mood='awake'] .pose-legs { transform: translate(4px, -11px) rotate(5deg); animation: none; }
+[data-creature='vata'][data-mood='awake'] .wing { animation: beat 0.24s ease-in-out infinite alternate; }
+[data-creature='pitta'][data-mood='restless'] .pose-tail { transform: scale(0.98) rotate(-2deg); }
+[data-creature='pitta'][data-mood='restless'] :is(.spark-1, .spark-4, .spark-5) { visibility: hidden; }
+[data-creature='pitta'][data-mood='awake'] .pose-tail { transform: scale(1.24) rotate(-6deg); }
+[data-creature='kapha'][data-mood='restless'] :is(.drop-2, .drop-5) { visibility: hidden; }
+[data-creature='kapha'][data-mood='restless'] .pose-head { transform: rotate(-3deg); }
+[data-creature='kapha'][data-mood='awake'] :is(.sway-body, .leg) { animation-duration: 1.8s; }
+
+/* Say hello to one and it answers in its own way. */
+[data-creature='vata'][data-hello] .pose-body, [data-creature='vata'][data-hello] .pose-legs { animation: leap 0.95s var(--grow) !important; }
+[data-creature='pitta'][data-hello] .pose-tail { animation: flare 0.95s ease-out !important; }
+[data-creature='kapha'][data-hello] .pose-head { animation: duck 1.5s ease-in-out !important; }
+
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+@keyframes breathe { to { transform: scale(1.015, 1.04); } }
+@keyframes breathe-head { to { transform: translateY(-2.6px); } }
+@keyframes stream { from { transform: rotate(-4deg) scaleX(0.98); } to { transform: rotate(5deg) scaleX(1.05); } }
+@keyframes droop { from { transform: rotate(-13deg) scaleX(0.92); } to { transform: rotate(-10deg) scaleX(0.94); } }
+@keyframes whip { from { transform: rotate(-9deg) scaleX(1.02); } to { transform: rotate(13deg) scaleX(1.16); } }
+@keyframes crest { from { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
+@keyframes dart { 0%, 30% { transform: rotate(0); } 33%, 52% { transform: rotate(-11deg); } 55%, 78% { transform: rotate(6deg) translateX(2px); } 81%, 100% { transform: rotate(0); } }
+@keyframes hop {
+  0%, 46% { transform: none; animation-timing-function: ease-in; }
+  54% { transform: scale(1.05, 0.9); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  70% { transform: translateY(-21px) scale(0.98, 1.04) rotate(-3deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  84% { transform: scale(1.04, 0.93); }
+  92%, 100% { transform: none; }
+}
+@keyframes flap { 0%, 52%, 90%, 100% { transform: none; } 59%, 71%, 83% { transform: rotate(-34deg) scaleY(0.78); } 65%, 77% { transform: rotate(16deg); } }
+@keyframes beat { from { transform: rotate(-38deg) scaleY(0.75); } to { transform: rotate(18deg); } }
+@keyframes flutter { from { transform: translate(-4px, 3px) rotate(2deg); } to { transform: translate(7px, -7px) rotate(-3deg); } }
+@keyframes drift { 0% { transform: translate(-34px, 14px) rotate(-30deg); opacity: 0; } 15%, 75% { opacity: 1; } 100% { transform: translate(52px, -20px) rotate(140deg); opacity: 0; } }
+@keyframes lick { from { transform: scale(0.97, 0.95) skewX(4deg); } to { transform: scale(1.03, 1.09) skewX(-5deg); } }
+@keyframes ember { from { transform: scale(0.98, 0.94); opacity: 0.72; } to { transform: scale(1.02, 1.03); opacity: 1; } }
+@keyframes tilt { 0%, 40%, 100% { transform: rotate(0); } 52%, 82% { transform: rotate(6deg); } }
+@keyframes snap { 0%, 36% { transform: rotate(0); } 40%, 62% { transform: rotate(-8deg) translateX(-3px); } 66%, 90% { transform: rotate(6deg) translateX(3px); } 95%, 100% { transform: rotate(0); } }
+@keyframes twitch { 0%, 82%, 90%, 100% { transform: none; } 85%, 94% { transform: rotate(-13deg); } }
+@keyframes rise { 0% { transform: translateY(26px) scale(0.5); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(-7px, -44px) scale(0.8) rotate(-18deg); opacity: 0; } }
+@keyframes hill { to { transform: scale(1.014, 1.028); } }
+@keyframes reach { 0%, 18%, 100% { transform: none; } 42%, 62% { transform: translateX(8px) rotate(-3deg); } 80% { transform: translateX(3px) rotate(3deg); } }
+@keyframes wag { from { transform: rotate(-4deg); } to { transform: rotate(8deg); } }
+@keyframes nod { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes ripple { 0% { transform: scale(0.45); opacity: 0; } 30% { opacity: 0.9; } 100% { transform: scale(1.12); opacity: 0; } }
+@keyframes trudge { 0%, 100% { transform: rotate(-1.6deg) translateY(-1px); } 25%, 75% { transform: translateY(1.5px); } 50% { transform: rotate(1.8deg) translateY(-1px); } }
+@keyframes step { 0%, 50%, 100% { transform: none; } 24% { transform: translateY(-8px) rotate(-9deg); } 40% { transform: none; animation-timing-function: ease-in; } }
+@keyframes fall { 0% { transform: translateY(-6px) scale(0.5); opacity: 0; } 20% { transform: none; opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(74px); opacity: 0; } }
+@keyframes leap { 30% { transform: translateY(-34px) rotate(-7deg); } 60% { transform: translateY(0) scale(1.05, 0.9); } }
+@keyframes flare { 35% { transform: scale(1.5) rotate(-9deg); } }
+@keyframes duck { 18%, 60% { transform: translate(-38px, 8px) scale(0.9); } }
+@media (prefers-reduced-motion: no-preference) {
+  .gust path { stroke-dasharray: 34 110; animation: gust 2.8s linear infinite; }
+  .gust-2 path { animation-delay: -1.6s; }
+  .gust-3 path { animation-delay: -0.8s; }
+  .gust-4 path { animation-delay: -2.2s; }
+}
+@keyframes gust { from { stroke-dashoffset: 34; } to { stroke-dashoffset: -110; } }

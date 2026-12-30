@@ -18,8 +18,12 @@ npm run dev
 | `src/data/storied.ts`, `gardenStories.ts`, `marketStories.ts`, `orchardStories.ts`, `spiceStories.ts` | Plants with a story, a drawing and sources |
 | `src/data/charts.ts` | The dosha charts the labels come from |
 | `src/data/unwritten.ts` | Plants it recognizes but has no story for yet |
-| `src/data/recipes.ts` | What it guesses is in a salad or a burrito |
-| `src/components/FieldGuide.tsx` | Every story, readable without logging the plant |
+| `src/data/recipes.ts` | What it guesses is in 33 common dishes |
+| `src/data/notPlants.ts` | Foods it leaves out, like chicken |
+| `src/views/` | The four pages: Today, This week, Field guide and one plant |
+| `src/components/Adder.tsx`, `src/lib/options.ts` | The search field that adds plants, dishes and lists, and what it offers |
+| `src/creatures.css` | How the three creatures move in each mood |
+| `src/lib/plate.ts` | Every change to a meal, as pure functions so it can be undone |
 | `src/lib/parse.ts` | Turns "salad with corn, no onion" into plants |
 | `src/lib/moods.ts` | How a meal moves vata, pitta and kapha |
 | `src/lib/store.ts` | Saves meals in the browser (`localStorage`) |

@@ -1,9 +1,7 @@
-import '@fontsource/vollkorn/latin-400.css';
-import '@fontsource/vollkorn/latin-400-italic.css';
-import '@fontsource/vollkorn/latin-600.css';
-import '@fontsource/mukta/latin-400.css';
-import '@fontsource/mukta/latin-600.css';
-import '@fontsource/mukta/latin-700.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import './creatures.css';
 import './styles.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

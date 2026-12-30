@@ -19,4 +19,5 @@ export function addDays(key: string, n: number): string {
 export const weekStart = (key: string) => addDays(key, -((dayDate(key).getDay() + 6) % 7));
 
 export const weekday = (key: string) => dayDate(key).toLocaleDateString('en-US', { weekday: 'long' });
-export const longDay = (key: string) => dayDate(key).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+export const shortDay = (key: string) => dayDate(key).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+export const monthDay = (key: string) => dayDate(key).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });

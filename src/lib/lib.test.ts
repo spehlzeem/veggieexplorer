@@ -1,10 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { plantArt } from '../art/art';
+import { plantImage } from '../art/art';
 import { cousins, PLANTS } from '../data/plants';
+import { RECIPES } from '../data/recipes';
 import { addDays, weekStart } from './days';
 import type { Meal } from './meals';
-import { moodOf, readMeal } from './moods';
+import { readMeal } from './moods';
+import { offer } from './options';
 import { parseMeal } from './parse';
+import { addTo, clearSlot, lastTime, moveSlot, plateAt, removeFrom } from './plate';
 import { forgetMemory, updateMeals } from './store';
 import { plantsThisWeek } from './week';
 
@@ -28,7 +31,7 @@ describe('stories', () => {
   const stories = PLANTS.filter((p) => p.story);
   it('each have their own drawing, sources, and a dosha label where a chart has one', () => {
     for (const p of stories) {
-      expect([p.id, plantArt(p.id) === plantArt('no such plant')]).toEqual([p.id, false]);
+      expect([p.id, plantImage(p.id) === plantImage('no such plant')]).toEqual([p.id, false]);
       expect(p.story!.sources.length).toBeGreaterThan(0);
       // Arugula is on neither chart, and the app says so instead of guessing.
       if (p.id !== 'arugula') expect(p.pull).toBeDefined();
@@ -58,6 +61,14 @@ describe('reading a typed meal', () => {
     expect(ids('burrito with no beans, plus okra')).not.toContain('bean');
     expect(ids('burrito with no beans, plus okra')).toContain('okra');
   });
+  it('knows every plant in every dish, by all its names', () => {
+    const known = new Set(PLANTS.map((p) => p.id));
+    for (const r of RECIPES) {
+      expect([r.name, r.plants.filter((p) => !known.has(p.id))]).toEqual([r.name, []]);
+      for (const name of [r.name, ...(r.also ?? [])]) expect([name, parseMeal(name).dish]).toEqual([name, r.name]);
+    }
+    expect(ids('fruit salad')).not.toContain('lettuce');
+  });
   it('trusts a list over the guess', () => {
     expect(parseMeal('tomato cucumber salad')).toMatchObject({ guess: false, plants: [{ id: 'tomato' }, { id: 'cucumber' }] });
   });
@@ -70,8 +81,7 @@ describe('reading a typed meal', () => {
     expect(parseMeal('raw carrot and roasted beets for dinner')).toMatchObject({ slot: 'dinner', plants: [{ id: 'carrot', raw: true }, { id: 'beet', raw: false }], unknown: [] });
   });
   it('asks about words it does not know', () => {
-    expect(parseMeal('a bowl of lentils, salsify and chicken').unknown).toEqual(['salsify', 'chicken']);
-    expect(parseMeal('pizza')).toMatchObject({ plants: [], unknown: ['pizza'] });
+    expect(parseMeal('a bowl of lentils, salsify and chicken')).toMatchObject({ unknown: ['salsify'], notPlants: ['chicken'] });
     expect(parseMeal('  ')).toMatchObject({ plants: [], unknown: [] });
   });
 });
@@ -94,15 +104,67 @@ describe('the week', () => {
 });
 
 describe('the creatures', () => {
-  const words = (text: string) => readMeal(parseMeal(text).plants).values.map((v) => moodOf(v).word);
-  it('react to the salad and the burrito as designed', () => {
-    expect(words('salad')).toEqual(['wide awake', 'calm', 'calm']);
-    expect(words('burrito')).toEqual(['restless', 'asleep', 'asleep']);
-    expect(readMeal(parseMeal('salad').plants).says).toBe('Radish, tomato and carrot stir Vata, the wind. Cucumber settles it. Try something warm, oily, sour or salty with it.');
+  const read = (text: string) => readMeal(parseMeal(text).plants);
+  it('tell meals apart instead of averaging everything to calm', () => {
+    expect(read('salad').moods).not.toEqual(read('burrito').moods);
+    expect(new Set(RECIPES.map((r) => readMeal(r.plants).moods.join())).size).toBeGreaterThan(8);
+  });
+  it('name the plants that do the stirring', () => {
+    expect(read('burrito').says).toBe('Black bean, corn and sweet pepper stir vata. Cilantro and avocado settle it. Something warm, oily, sour or salty would steady it.');
   });
   it('leave out plants no chart covers', () => {
-    expect(readMeal(eat('amaranth', 'garlic')).values).toEqual(readMeal(eat('garlic')).values);
+    expect(readMeal(eat('amaranth', 'garlic')).moods).toEqual(readMeal(eat('garlic')).moods);
     expect(readMeal(eat('amaranth')).says).toMatch(/No dosha chart/);
+  });
+});
+
+describe('adding', () => {
+  const around = { plate: [], week: new Map(), day: '2026-12-30', recent: [] };
+  const titles = (text: string) => offer(text, around).groups.flatMap((g) => g.options.map((o) => o.title));
+  it('finds plants from their first letters, by any name', () => {
+    expect(titles('carr')[0]).toBe('Carrot');
+    expect(titles('aubergine')[0]).toBe('Eggplant');
+  });
+  it('keeps what was already typed when the last word is still being written', () => {
+    const [first] = offer('rice, brocc', around).groups[0]!.options;
+    expect(first).toMatchObject({ title: 'Broccoli', note: 'with rice' });
+    expect(first!.plants.map((p) => p.id)).toEqual(['rice', 'broccoli']);
+  });
+  it('offers a whole dish or a whole list at once', () => {
+    expect(titles('burrito')[0]).toBe('Burrito');
+    expect(titles('kale, rice and garlic')[0]).toBe('Add all 3');
+  });
+  it('leaves out what is not a plant, and says so', () => {
+    expect(offer('kale and chicken', around)).toMatchObject({ hint: 'Chicken is not a plant, so it is left out.' });
+  });
+  it('offers a word it does not know as a new plant', () => {
+    expect(titles('salsify')).toEqual(['Add “salsify” as a new plant']);
+  });
+  it('has something to suggest before anything is typed', () => {
+    expect(titles('').length).toBeGreaterThan(3);
+  });
+});
+
+describe('one plate for each sitting', () => {
+  const day = '2026-12-30';
+  it('joins meals logged at the same sitting, without repeats', () => {
+    const all = [meal({ plants: eat('onion', 'kale') }), meal({ plants: eat('kale', 'corn'), createdAt: 2 })];
+    expect(plateAt(all, day, 'lunch').plants.map((p) => p.id)).toEqual(['onion', 'kale', 'corn']);
+    expect(plateAt(removeFrom(all, day, 'lunch', 'kale'), day, 'lunch').plants.map((p) => p.id)).toEqual(['onion', 'corn']);
+  });
+  it('adds, moves and clears without touching other meals', () => {
+    const other = meal({ slot: 'dinner', plants: eat('beet') });
+    const all = addTo(addTo([other], day, 'lunch', eat('kale')), day, 'lunch', eat('kale', 'corn'));
+    expect(plateAt(all, day, 'lunch').plants).toEqual(eat('kale', 'corn'));
+    expect(clearSlot(all, day, 'lunch')).toEqual([other]);
+    expect(plateAt(moveSlot(all, day, 'lunch', 'dinner'), day, 'dinner').plants).toHaveLength(3);
+  });
+  it('drops a meal when its last plant goes', () => {
+    expect(removeFrom([meal({ plants: eat('kale') })], day, 'lunch', 'kale')).toEqual([]);
+  });
+  it('remembers the last time you ate at this sitting', () => {
+    const old = [meal({ date: '2026-12-28', plants: eat('kale') }), meal({ date: '2026-12-29', slot: 'dinner', plants: eat('corn') })];
+    expect(lastTime(old, day, 'lunch')).toMatchObject({ day: '2026-12-28', plate: { plants: eat('kale') } });
   });
 });
 

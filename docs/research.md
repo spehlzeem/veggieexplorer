@@ -25,7 +25,7 @@ Gathered 30 December 2026. This is the evidence behind the design, and the rules
 - Practitioner food charts go vegetable by vegetable, and **preparation changes the answer**. Cooked beets suit pitta and raw beets do not. Cooked cabbage suits vata and raw cabbage does not.
 - Charts disagree with each other, pitta most of all. Every dosha label needs a named source.
 
-**In the app:** a plant carries raw or cooked where the chart treats them differently. "Favor" scores as settling (-1), "okay in moderation" as 0, and "avoid" as stirring (+1). The averages set each creature's mood (section 8). That scoring is our design rule, not a classical one.
+**In the app:** a plant carries raw or cooked where the chart treats them differently. "Favor" scores as settling (-1), "okay in moderation" as 0, and "avoid" as stirring (+1). The number of plants that stir or settle sets each creature's mood (section 8). That scoring is our design rule, not a classical one.
 
 ### Chart values used in the prototype
 
@@ -108,7 +108,7 @@ From the practitioner chart at ayurvedic-dr.com. `-` settles, `0` moderate, `+` 
 - The scale is replaced by three creatures: vata is a wind bird, pitta a fire fox, kapha a tortoise of earth and water. In Ayurveda vata is air and space, pitta is fire and water, kapha is earth and water, so water sits with kapha.
 - Logging is the center of the app. A meal comes apart into the living plants that made it.
 - The counter counts **all plants** by default, as the American Gut study did. "Only vegetables" is the alternate view.
-- A creature's mood is the average of the meal's chart values: -0.3 or lower is asleep, up to 0.12 is calm, above that is restless, and 0.3 or more is wide awake. This is our design rule.
+- A creature's mood depends on how many of the meal's plants stir it: a quarter makes it restless, and half makes it wide awake. It sleeps only when nothing stirs it and three quarters or more settle it. This is our design rule. It replaced an average, which called 81% of 20,000 random meals calm because one mild plant could cancel a chili.
 
 **Added chart values** (vata / pitta / kapha; `-` settles, `0` mild, `+` stirs)
 
