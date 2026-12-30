@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Bed } from './components/Bed';
 import { Creature } from './components/Creature';
+import { FieldGuide } from './components/FieldGuide';
 import { PlantStory } from './components/PlantStory';
 import { Vine } from './components/Vine';
 import { customId, plantById, PLANTS } from './data/plants';
@@ -157,7 +158,7 @@ export function App() {
         fresh.length && repeats.length ? `${list(repeats.map((p) => plantById(p.id).name))} already counted this week.` : '',
       ].filter(Boolean).join(' ');
   const when = day === today ? '' : day === addDays(today, -1) ? ' yesterday' : ` on ${weekday(day)}`;
-  const suggestions = PLANTS.filter((p) => p.story && !meal?.plants.some((m) => m.id === p.id));
+  const suggestions = PLANTS.filter((p) => p.story && !week.has(p.id) && !meal?.plants.some((m) => m.id === p.id)).slice(0, 14);
 
   return (
     <>
@@ -258,6 +259,7 @@ export function App() {
             <div className="underground">
               <PlantStory
                 eaten={eaten}
+                week={week}
                 onPrepare={(raw) => change(meal.id, (m) => ({ ...m, plants: m.plants.map((p) => (p.id === eaten.id ? { ...p, raw } : p)) }))}
                 onRemove={() => removePlant(eaten.id)}
               />
@@ -285,6 +287,7 @@ export function App() {
             )}
           </section>
         )}
+        <FieldGuide week={week} />
       </main>
       <footer className="wrap">
         <p>Dosha and Chinese medicine notes describe traditions, and lists disagree. The creatures are for learning about food, not for diagnosing or treating illness. Your meals are saved only in this browser.</p>

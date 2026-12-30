@@ -1,6 +1,7 @@
-import { plantById } from '../data/plants';
-import { CHARTS } from '../data/storied';
-import type { MealPlant } from '../lib/meals';
+import { useId } from 'react';
+import { CHARTS } from '../data/charts';
+import { cousins, plantById } from '../data/plants';
+import type { Meal, MealPlant } from '../lib/meals';
 import { DOSHAS, moodOf, pullOf, pulls } from '../lib/moods';
 import { Creature } from './Creature';
 
@@ -8,21 +9,27 @@ const effect = (value: number) => (value < 0 ? 'settles' : value > 0 ? 'stirs' :
 
 interface Props {
   eaten: MealPlant;
+  /** Plants eaten this week, to point out which cousins you have already met. */
+  week: Map<string, Meal>;
   onPrepare: (raw: boolean) => void;
-  onRemove: () => void;
+  /** Left out when reading a plant that is not in a meal. */
+  onRemove?: () => void;
 }
 
-export function PlantStory({ eaten, onPrepare, onRemove }: Props) {
+export function PlantStory({ eaten, week, onPrepare, onRemove }: Props) {
+  const title = useId();
   const plant = plantById(eaten.id);
   const { story } = plant;
   const pull = pullOf(plant, eaten.raw);
-  const facts = story && [['You are eating', story.part], ['It feeds you', story.feeds], ['In Chinese medicine', story.nature]];
+  const kin = cousins(plant.id);
+  const met = kin.filter((k) => week.has(k.id)).length;
+  const facts = story && [['You are eating', story.part], ['It feeds you', story.feeds], ['In Chinese medicine', story.nature], ['In the kitchen', story.kitchen]];
   const sources = [...(story?.sources ?? []), ...(pull ? (plant.charts ?? CHARTS) : [])];
 
   return (
-    <article className="story" aria-labelledby="story-name">
+    <article className="story" aria-labelledby={title}>
       <div className="story-words">
-        <h2 id="story-name">{plant.name}</h2>
+        <h2 id={title}>{plant.name}</h2>
         {story ? (
           <>
             <p className="latin"><em>{story.latin}</em>, {story.family}</p>
@@ -30,6 +37,8 @@ export function PlantStory({ eaten, onPrepare, onRemove }: Props) {
             <p>{story.history}</p>
             <h3 className="lives">How it lives</h3>
             <p>{story.living}</p>
+            <h3 className="lives">Look closer</h3>
+            <p>{story.look}</p>
           </>
         ) : (
           <p>Its story and its portrait are still to come. It counts toward your thirty all the same.</p>
@@ -42,6 +51,15 @@ export function PlantStory({ eaten, onPrepare, onRemove }: Props) {
             {facts.map(([term, detail]) => (
               <div key={term}><dt>{term}</dt><dd>{detail}</dd></div>
             ))}
+            {!!kin.length && (
+              <div>
+                <dt>Its cousins</dt>
+                <dd>
+                  {kin.map((k) => k.name).join(', ')}
+                  {met > 0 && <span className="met">You have eaten {met} of them this week.</span>}
+                </dd>
+              </div>
+            )}
           </dl>
         )}
         <section aria-label="Doshas">
@@ -70,7 +88,7 @@ export function PlantStory({ eaten, onPrepare, onRemove }: Props) {
             <p>I have not found a chart that covers it, so the creatures leave it out.</p>
           )}
         </section>
-        <button type="button" className="button on-soil" onClick={onRemove}>Take it out of the meal</button>
+        {onRemove && <button type="button" className="button on-soil" onClick={onRemove}>Take it out of the meal</button>}
         {!!sources.length && (
           <details>
             <summary>Where this comes from</summary>

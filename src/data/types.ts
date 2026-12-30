@@ -19,12 +19,19 @@ export interface Story {
   living: string;
   nature: string;
   feeds: string;
+  /** Something to try or notice with the real plant in hand. */
+  look: string;
+  kitchen: string;
   sources: Source[];
 }
+
+export type Kind = 'vegetable' | 'fruit' | 'grain' | 'bean' | 'nut' | 'herb' | 'spice';
 
 export interface Plant {
   id: string;
   name: string;
+  /** Where it sits in the field guide. Every plant with a story has one. */
+  kind?: Kind;
   /** Other words people type for it. Plurals of the name and aliases are matched already. */
   aliases: string[];
   /** Missing when no chart we trust lists it. The plant still counts toward thirty. */

@@ -15,9 +15,11 @@ npm run dev
 
 | Where | What |
 |---|---|
-| `src/data/storied.ts` | Plants with a story, a drawing and sources |
+| `src/data/storied.ts`, `gardenStories.ts`, `spiceStories.ts` | Plants with a story, a drawing and sources |
+| `src/data/charts.ts` | The dosha charts the labels come from |
 | `src/data/unwritten.ts` | Plants it recognizes but has no story for yet |
 | `src/data/recipes.ts` | What it guesses is in a salad or a burrito |
+| `src/components/FieldGuide.tsx` | Every story, readable without logging the plant |
 | `src/lib/parse.ts` | Turns "salad with corn, no onion" into plants |
 | `src/lib/moods.ts` | How a meal moves vata, pitta and kapha |
 | `src/lib/store.ts` | Saves meals in the browser (`localStorage`) |
@@ -26,7 +28,11 @@ npm run dev
 
 ## Add a plant's story
 
-1. Move its row from `unwritten.ts` to `storied.ts`. Keep the same `id`, so meals already logged pick up the story. Write the story and name its sources.
-2. Add a drawing function to `PL` in `build_art.py` under that `id`, then run `python3 tools/art/build_art.py`.
+1. Take the plant's row out of `unwritten.ts` and write its story in one of the story files, or in a new file listed in `plants.ts`. Keep the same `id`, so meals already logged pick up the story.
+2. Give it a `kind`, a `look` (something to try with the real plant) and a `kitchen` note, and name its sources. Copy the `family` spelling from its relatives, because that is how cousins are found.
+3. Add its drawing at `src/art/plants/<id>.svg`. The script does this for any function in `PL`: run `python3 tools/art/build_art.py`.
+4. Run `npm test`. It checks that every story has a drawing, sources, a kind and a dosha label.
+
+If sources disagree, say so in the story. If a dosha or Chinese medicine label cannot be found, leave it out or say it was not found.
 
 Meals live only in the browser they were logged in. Clearing site data deletes them.

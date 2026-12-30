@@ -48,11 +48,11 @@ it('takes a plant out, puts it back, and remembers cooked or raw', async () => {
 
 it('asks before planting a word it does not know', async () => {
   render(<App />);
-  const user = await log('celeriac and chicken');
+  const user = await log('salsify and chicken');
   expect(bed()).toEqual([]);
   await user.click(screen.getByRole('button', { name: 'No, leave out chicken' }));
-  await user.click(screen.getByRole('button', { name: 'Yes, plant celeriac' }));
-  expect(bed()).toEqual(['Celeriac']);
+  await user.click(screen.getByRole('button', { name: 'Yes, plant salsify' }));
+  expect(bed()).toEqual(['Salsify']);
   expect(screen.getByText('1 of 30 plants this week')).toBeTruthy();
 });
 
@@ -87,4 +87,27 @@ it('says so when the browser will not save', async () => {
   await log('okra');
   expect(screen.getByRole('alert').textContent).toMatch(/not letting me save/);
   expect(bed()).toEqual(['Okra']);
+});
+
+it('reads any plant in the field guide without logging it', async () => {
+  // jsdom has no dialog methods, so stand in for the browser's.
+  HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  HTMLDialogElement.prototype.close = function () { this.open = false; this.dispatchEvent(new Event('close')); };
+  render(<App />);
+  const user = userEvent.setup();
+  await user.click(screen.getByRole('button', { name: 'Saffron' }));
+  const reader = within(screen.getByRole('dialog', { name: 'Plant story' }));
+  expect(reader.getByRole('heading', { name: 'Saffron' })).toBeTruthy();
+  expect(reader.queryByRole('button', { name: 'Take it out of the meal' })).toBeNull();
+  await user.click(reader.getByRole('button', { name: 'Next plant' }));
+  expect(reader.queryByRole('heading', { name: 'Saffron' })).toBeNull();
+  await user.click(reader.getByRole('button', { name: 'Close' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.getByText('0 of 30 plants this week')).toBeTruthy();
+});
+
+it('points out cousins already eaten this week', async () => {
+  render(<App />);
+  await log('carrot, celery and cumin');
+  expect(screen.getByText('You have eaten 2 of them this week.')).toBeTruthy();
 });

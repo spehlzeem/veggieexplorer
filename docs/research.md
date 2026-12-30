@@ -173,3 +173,31 @@ Garlic, potato, sweet potato, broccoli, kale, spinach, beet, apple, rice and gin
 - Kale and frost: a university press release says cold adds sugar; a field test found only a slight rise. The story says both.
 - How sweet potato reached Polynesia is argued among scholars. The story says so.
 
+---
+
+## 10. Fourth round: more vegetables, spices and learning notes (30 December 2026)
+
+**Ten vegetables:** cabbage, cauliflower, celery, eggplant, zucchini, pumpkin, asparagus, peas, okra, fennel.
+**Ten spices:** turmeric, black pepper, cumin, cinnamon, cardamom, clove, nutmeg, saffron, chili pepper, mustard seed.
+
+Every story now also has a "Look closer" experiment and a kitchen note. About forty more plants without stories gained dosha labels from the Banyan charts.
+
+**Safety notes that must stay**
+- Nutmeg is poisonous in large amounts (MedlinePlus).
+- Cassia cinnamon holds coumarin, a concern for the liver in large daily amounts (NCCIH).
+- High-absorption turmeric supplements may harm the liver (NCCIH). The app teaches turmeric as food only.
+
+**Where the app simplifies**
+- Chili: the charts allow vata very small amounts and warn against more. The app calls it mild for vata.
+- Black pepper: pitta may have small amounts. The app calls it mild for pitta.
+- Unwritten fruit is labeled as sweet and ripe, dates and figs as fresh, oats as cooked.
+
+**Not found, and the app says so:** a Chinese medicine nature for zucchini, asparagus, peas, okra and saffron.
+
+**From general knowledge, still to be sourced**
+- Most "Look closer" experiments. Sourced ones: celery in colored water, red cabbage juice, cauliflower spirals, chili ribs, cinnamon sticks.
+- Buzz pollination of eggplant, the hidden petals of a clove, turmeric turning red with baking soda, asparagus tips bending upward.
+- Nutrients for cabbage, cauliflower, celery, eggplant, zucchini, okra and fennel. Recheck against USDA.
+- "Pungent" for cumin and mustard seed as a Chinese medicine label comes from a single lookup page or from taste alone.
+- The origin of the word mustard is likely, not settled.
+- How much black pepper helps the body absorb curcumin is disputed, so the turmeric story leaves it out.

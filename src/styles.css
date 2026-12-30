@@ -154,6 +154,32 @@ details a { color: #fff; text-underline-offset: 4px; }
 .more { display: grid; gap: 18px; padding-block: 52px 60px; }
 .more h2 { font-size: clamp(27px, 3vw, 36px); line-height: 1.15; }
 .more form { max-width: 560px; }
+/* The field guide */
+.met { display: block; font: 400 16px/1.4 var(--sans); color: var(--leaf-light); }
+.guide { display: grid; gap: 34px; padding-block: 56px 72px; border-top: 1.5px solid var(--twine-light); }
+.guide-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; }
+.guide-head h2 { font-size: clamp(27px, 3vw, 36px); line-height: 1.15; }
+.guide-head p { color: var(--bark); }
+.shelf { display: grid; gap: 14px; }
+.shelf h3 { font-size: 22px; }
+.shelf ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 12px; }
+.shelf button { display: grid; align-content: start; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; font: 600 16px/1.3 var(--sans); text-align: center; }
+.tile { display: block; margin-bottom: 8px; border-radius: 6px; overflow: hidden; background: linear-gradient(#f6eee0 0 54.8%, var(--soil) 54.8%); }
+.tile img { display: block; width: 100%; height: auto; transition: transform 0.6s var(--grow); transform-origin: 50% 54.8%; }
+.shelf button:hover img { transform: scale(1.09); }
+.eaten { font-weight: 400; font-size: 15px; color: #3f6329; }
+.reader { width: min(1120px, 100vw - 24px); height: min(900px, 100dvh - 24px); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: var(--soil); color: #fff; }
+.reader[open] { display: flex; flex-direction: column; }
+.reader::backdrop { background: rgb(53 37 26 / 0.62); }
+.reader-bar { display: flex; gap: 8px; padding: 12px clamp(12px, 3vw, 28px); background: #fff; color: var(--ink); }
+.reader-bar button { min-height: 44px; padding: 0 14px; border: 1px solid var(--twine); border-radius: 6px; background: #fff; font: 600 16px var(--sans); }
+.reader-bar button:hover { background: var(--kraft); }
+.reader-bar button:last-child { margin-left: auto; }
+.reader-page { flex: 1; min-height: 0; overflow-y: auto; }
+.reader-page:focus-visible { outline-offset: -4px; outline-color: var(--leaf-light); }
+.reader-art { padding-top: 16px; background: linear-gradient(#fff 0 235px, var(--soil) 235px); }
+.reader-art svg { max-width: 214px; margin-inline: auto; }
+
 footer { padding-block: 26px 44px; font: 400 15px/1.55 var(--sans); color: var(--bark); }
 footer p { max-width: 76ch; }
 

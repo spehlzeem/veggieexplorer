@@ -1,26 +1,12 @@
-import type { Plant, Source } from './types';
+import { BANYAN, NUTRIENTS } from './charts';
+import type { Plant } from './types';
 
-/** The charts behind most dosha labels. Lists disagree; see docs/research.md. */
-export const CHARTS: Source[] = [
-  { title: 'Vata chart', url: 'https://www.ayurvedic-dr.com/food-guidelines-for-vata-dosha/' },
-  { title: 'Pitta chart', url: 'https://www.ayurvedic-dr.com/food-guidelines-for-pitta-dosha/' },
-  { title: 'Kapha chart', url: 'https://www.ayurvedic-dr.com/food-guidelines-for-kapha-dosha/' },
-];
-
-/** A second practitioner chart, used where the first is silent or less exact. */
-const BANYAN: Source[] = ['vata', 'pitta', 'kapha'].map((d) => ({
-  title: `Banyan Botanicals chart: ${d}`,
-  url: `https://www.banyanbotanicals.com/pages/ayurvedic-${d}-pacifying-foods`,
-}));
-
-/** Where the first eleven "feeds" lines were checked. Later plants name their own source. */
-export const NUTRIENTS: Source = { title: 'Nutrients: USDA FoodData Central', url: 'https://fdc.nal.usda.gov/' };
-
-/** Plants with a drawing in src/art/plants and a written story. */
-export const STORIED: Plant[] = [
+/** The first plants, from the salad and burrito through everyday staples. */
+export const FIRST_STORIES: Plant[] = [
   {
     id: 'lettuce',
     name: 'Lettuce',
+    kind: 'vegetable',
     aliases: ['romaine', 'iceberg', 'mixed greens'],
     pull: { cooked: '0--' },
     story: {
@@ -32,6 +18,8 @@ export const STORIED: Plant[] = [
       living: 'Snap a fresh stem and it weeps white milk. That is where its name comes from: lactuca, from the Latin word for milk.',
       nature: 'Cool. Bitter and sweet.',
       feeds: 'Water, folate and vitamin K',
+      look: 'Stand the base of a romaine heart in an inch of water by a window. New leaves push up from the middle within days.',
+      kitchen: 'Dry the leaves well before you dress them. Water keeps the oil from clinging.',
       sources: [
         { title: 'Lettuce genome study, Nature Genetics', url: 'https://www.nature.com/articles/s41588-021-00831-0' },
         { title: 'Oxford plant profile: Lactuca', url: 'https://herbaria.plants.ox.ac.uk/bol/plants400/Profiles/KL/Lactuca' },
@@ -42,6 +30,7 @@ export const STORIED: Plant[] = [
   {
     id: 'radish',
     name: 'Radish',
+    kind: 'vegetable',
     aliases: ['red radish'],
     pull: { cooked: '0--', raw: '++-' },
     charts: BANYAN,
@@ -54,6 +43,8 @@ export const STORIED: Plant[] = [
       living: 'The heat is how it defends itself. It was meant to stop whoever was biting, and you came back for another slice.',
       nature: 'Cool. Sweet and pungent.',
       feeds: 'Vitamin C and mustard oils',
+      look: 'Bite one and count. The heat arrives a moment after the crunch, because it has to be made first.',
+      kitchen: 'Cook the green tops like spinach. Roast the root and its fire turns mellow.',
       sources: [
         { title: 'Review of the glucosinolate defense', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10114928' },
         NUTRIENTS,
@@ -63,6 +54,7 @@ export const STORIED: Plant[] = [
   {
     id: 'cucumber',
     name: 'Cucumber',
+    kind: 'vegetable',
     aliases: ['cuke'],
     pull: { raw: '--+' },
     story: {
@@ -74,6 +66,8 @@ export const STORIED: Plant[] = [
       living: 'When a tendril catches hold, it winds itself into a spring. Pull gently and it gives. Pull hard and it tightens its grip.',
       nature: 'Cool. Sweet.',
       feeds: 'Water, and a little vitamin K',
+      look: 'Cut one across and look for three sections of seeds. Its cousins, pumpkin and zucchini, are built the same way.',
+      kitchen: 'Salt the slices and wait ten minutes. Water drains out, and they stay crisp in a salad.',
       sources: [
         { title: 'Harvard on cucumber tendrils', url: 'https://seas.harvard.edu/news/uncoiling-cucumbers-enigma' },
         { title: 'Origins of the squash family', url: 'https://agris.fao.org/search/en/records/65de688d0f3e94b9e5ced5a9' },
@@ -84,6 +78,7 @@ export const STORIED: Plant[] = [
   {
     id: 'tomato',
     name: 'Tomato',
+    kind: 'vegetable',
     aliases: ['cherry tomato'],
     pull: { cooked: '++-', raw: '+++' },
     charts: BANYAN,
@@ -96,6 +91,8 @@ export const STORIED: Plant[] = [
       living: 'Thirsty tomato plants make sounds. Researchers counted about 35 ultrasonic clicks an hour, too high for us to hear. Plants with enough water made fewer than one.',
       nature: 'Cool. Sweet and sour.',
       feeds: 'Lycopene and vitamin C',
+      look: 'Slice one across its middle. Those juicy chambers full of seeds are what make it a berry to a botanist.',
+      kitchen: 'Keep ripe ones on the counter. Cold dulls their smell, and smell is most of their flavor.',
       sources: [
         { title: 'Plant sounds study, Cell', url: 'https://pubmed.ncbi.nlm.nih.gov/37001499/' },
         { title: 'Tomato domestication study', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7086179' },
@@ -106,6 +103,7 @@ export const STORIED: Plant[] = [
   {
     id: 'carrot',
     name: 'Carrot',
+    kind: 'vegetable',
     aliases: [],
     pull: { cooked: '---', raw: '+0-' },
     story: {
@@ -117,6 +115,8 @@ export const STORIED: Plant[] = [
       living: 'It was saving that sugar for a flower. Leave a carrot in the ground and in its second summer it opens into white lace.',
       nature: 'Neutral. Sweet.',
       feeds: 'Beta-carotene, which your body turns into vitamin A',
+      look: 'Cut one across and find the paler core. That is the plumbing that carried water up to the leaves.',
+      kitchen: 'Twist off the green tops before you store them. The leaves go on drinking from the root.',
       sources: [
         { title: 'UC Davis on the carrot genome', url: 'https://www.ucdavis.edu/news/carrot-genome-paints-picture-domestication-could-help-improve-crops' },
         NUTRIENTS,
@@ -126,6 +126,7 @@ export const STORIED: Plant[] = [
   {
     id: 'bean',
     name: 'Black bean',
+    kind: 'bean',
     aliases: ['black beans'],
     pull: { cooked: '+--' },
     charts: BANYAN,
@@ -138,6 +139,8 @@ export const STORIED: Plant[] = [
       living: 'Its roots keep company. Bacteria live in small knots there and turn air into plant food. Cut one open while it is working and it is pink inside.',
       nature: 'Neutral. Sweet.',
       feeds: 'Fiber, protein and folate',
+      look: 'Soak one overnight, slip off its skin and open the halves. A tiny folded plant is waiting inside.',
+      kitchen: 'Salt the soaking water. The skins cook up softer and split less.',
       sources: [
         { title: 'Common bean genome study', url: 'https://link.springer.com/10.1186/s13059-017-1190-6' },
         { title: 'New Mexico State on root nodules', url: 'https://pubs.nmsu.edu/_a/A129/' },
@@ -148,6 +151,7 @@ export const STORIED: Plant[] = [
   {
     id: 'corn',
     name: 'Corn',
+    kind: 'grain',
     aliases: ['corn tortilla', 'sweetcorn', 'maize'],
     pull: { cooked: '++-' },
     story: {
@@ -159,6 +163,8 @@ export const STORIED: Plant[] = [
       living: 'Every thread of silk leads to one kernel. Each kernel you ate is a thread that caught a grain of pollen from the wind.',
       nature: 'Neutral. Sweet.',
       feeds: 'Fiber, and lutein for your eyes',
+      look: 'Count the rows on an ear. There is nearly always an even number.',
+      kitchen: 'Cook it soon after it is picked, while the sugar is still there. Char it for a little smoke.',
       sources: [
         { title: 'Corn origins in the Balsas valley', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2664064' },
         { title: 'Purdue on corn silk', url: 'https://www.agry.purdue.edu/ext/corn/News/timeless/Silks.html' },
@@ -169,6 +175,7 @@ export const STORIED: Plant[] = [
   {
     id: 'pepper',
     name: 'Sweet pepper',
+    kind: 'vegetable',
     aliases: ['bell pepper', 'red pepper', 'green pepper', 'capsicum'],
     pull: { cooked: '+--' },
     charts: BANYAN,
@@ -181,6 +188,8 @@ export const STORIED: Plant[] = [
       living: 'Most green peppers are red peppers picked early. On the plant, the fruit takes its green apart and builds red in its place, growing sweeter as it goes.',
       nature: 'Slightly warm. Pungent and sweet.',
       feeds: 'Vitamin C, most of all when red',
+      look: 'Open one and look at the pale ribs. In its hot cousin the chili, that is where the fire would be.',
+      kitchen: 'Blacken it over a flame and cover it for ten minutes. The skin slips right off.',
       sources: [
         { title: 'Pepper origins in Mexico', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4035960' },
         { title: 'Mississippi State on pepper colors', url: 'https://extension.msstate.edu/blog/what-the-difference-between-green-red-and-yellow-bell-peppers' },
@@ -191,6 +200,7 @@ export const STORIED: Plant[] = [
   {
     id: 'onion',
     name: 'Onion',
+    kind: 'vegetable',
     aliases: ['red onion', 'white onion', 'yellow onion'],
     pull: { cooked: '00-', raw: '++-' },
     story: {
@@ -202,6 +212,8 @@ export const STORIED: Plant[] = [
       living: 'When you cut one, its broken cells make a gas that finds your eyes. It is a warning, meant for anything that tries to eat it.',
       nature: 'Warm. Pungent.',
       feeds: 'Quercetin, and fiber your gut microbes like',
+      look: 'Slice one from top to root and find the pale shoot at its heart. That is next year, already begun.',
+      kitchen: 'Chill it first and use a sharp knife. Less of the gas gets to your eyes.',
       sources: [
         { title: 'Library of Congress on onion tears', url: 'https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/' },
         { title: 'Onion fiber and gut microbes', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10347221' },
@@ -212,6 +224,7 @@ export const STORIED: Plant[] = [
   {
     id: 'cilantro',
     name: 'Cilantro',
+    kind: 'herb',
     aliases: ['fresh coriander', 'coriander leaves'],
     pull: { cooked: '---' },
     story: {
@@ -223,6 +236,8 @@ export const STORIED: Plant[] = [
       living: 'The plant tastes the same to no two tables. For some people, a gene for a smell receptor seems to bring out the soap.',
       nature: 'Cool and pungent in most lists. Some call it warm.',
       feeds: 'Vitamin K and fragrant oils',
+      look: 'Crush a fresh leaf, then a dry coriander seed. It is one plant with two very different smells.',
+      kitchen: 'Stir the leaves in at the end, since heat fades them. The stems can go in early.',
       sources: [
         { title: 'Genetics of cilantro taste', url: 'https://arxiv.org/pdf/1209.2096' },
         NUTRIENTS,
@@ -232,6 +247,7 @@ export const STORIED: Plant[] = [
   {
     id: 'avocado',
     name: 'Avocado',
+    kind: 'fruit',
     aliases: ['guacamole', 'guac'],
     pull: { cooked: '--+' },
     story: {
@@ -243,6 +259,8 @@ export const STORIED: Plant[] = [
       living: 'Each avocado flower opens twice. The first day it is female, for only two or three hours. The next day it opens again as male.',
       nature: 'Neutral. Sweet.',
       feeds: 'Soft fats, fiber and folate',
+      look: 'Scratch the pale pit and leave it out. The mark slowly turns orange-red in the air.',
+      kitchen: 'To hurry a hard one, close it in a paper bag with a banana.',
       sources: [
         { title: 'UC Riverside on avocado flowers', url: 'https://avocado.ucr.edu/remarkable-avocado-flower' },
         { title: 'Avocado history', url: 'https://scalar.usc.edu/works/plants-and-people/avocado-new-world-nutient-pack' },
@@ -253,6 +271,7 @@ export const STORIED: Plant[] = [
   {
     id: 'garlic',
     name: 'Garlic',
+    kind: 'vegetable',
     aliases: [],
     pull: { cooked: '-+-' },
     story: {
@@ -264,6 +283,8 @@ export const STORIED: Plant[] = [
       living: 'Almost every garlic plant is a copy. Growers plant cloves, not seeds, so the one in your pan is a piece of a plant that has been passed from hand to hand for centuries.',
       nature: 'Warm. Pungent.',
       feeds: 'Allicin and other sulfur compounds, which form only once you crush it',
+      look: 'Taste a sliver you have barely cut, then taste one you have crushed. The bite only comes once its cells break.',
+      kitchen: 'Crush it and let it rest ten minutes before it meets the heat. That gives allicin time to form.',
       sources: [
         { title: 'USDA on where garlic came from', url: 'https://www.ars.usda.gov/midwest-area/madison-wi/vegetable-crops-research/docs/simon-garlic-origins' },
         { title: 'Linus Pauling Institute on garlic', url: 'https://lpi.oregonstate.edu/mic/food-beverages/garlic' },
@@ -273,6 +294,7 @@ export const STORIED: Plant[] = [
   {
     id: 'potato',
     name: 'Potato',
+    kind: 'vegetable',
     aliases: [],
     pull: { cooked: '+--' },
     charts: BANYAN,
@@ -285,6 +307,8 @@ export const STORIED: Plant[] = [
       living: 'Every eye is a bud, waiting to become a new plant. Leave a potato in the light and it turns green, getting ready to grow. Cut away green skin and sprouts, which hold a natural poison.',
       nature: 'Neutral. Sweet.',
       feeds: 'Plenty of potassium',
+      look: 'Trace the eyes around a potato. They follow a spiral, just as leaves do on a stem.',
+      kitchen: 'Store them somewhere dark and cool, and cut away anything green.',
       sources: [
         { title: 'UC Merced on the earliest potatoes', url: 'https://news.ucmerced.edu/news/2016/high-altitude-archaeology-uncovers-earliest-evidence-potato-consumption' },
         { title: 'Purdue on eyes and greening', url: 'https://www.purdue.edu/hla/sites/yardandgarden/shining-a-light-on-why-potatoes-turn-green/' },
@@ -295,6 +319,7 @@ export const STORIED: Plant[] = [
   {
     id: 'sweet-potato',
     name: 'Sweet potato',
+    kind: 'vegetable',
     aliases: ['yam'],
     pull: { cooked: '--+' },
     story: {
@@ -306,6 +331,8 @@ export const STORIED: Plant[] = [
       living: 'Long ago a soil bacterium slipped some of its own genes into a wild ancestor. Scientists found them in all 291 kinds they tested, so this is a crop that nature engineered.',
       nature: 'Neutral. Sweet.',
       feeds: 'A full day of vitamin A in one baked root',
+      look: 'Set one half in a glass of water. In a few weeks, leafy vines spill over the side.',
+      kitchen: 'Bake it slowly. As it warms, an enzyme inside turns starch into sugar.',
       sources: [
         { title: 'NPR on the bacterial genes', url: 'https://www.npr.org/sections/goatsandsoda/2015/05/05/404198552/natural-gmo-sweet-potato-genetically-modified-8-000-years-ago' },
         { title: 'Herbarium study of the Pacific crossing', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3568323' },
@@ -317,6 +344,7 @@ export const STORIED: Plant[] = [
   {
     id: 'broccoli',
     name: 'Broccoli',
+    kind: 'vegetable',
     aliases: [],
     pull: { cooked: '+--' },
     story: {
@@ -328,6 +356,8 @@ export const STORIED: Plant[] = [
       living: 'Each head is made of hundreds of buds, picked just before they bloom. Leave one in the garden and it bursts into yellow flowers that bees adore.',
       nature: 'Cool. Sweet and a little bitter.',
       feeds: 'Folate, potassium, and sulforaphane, which forms when you chop or chew it',
+      look: 'Look at a floret through your phone camera, zoomed all the way in. Every bead is a flower bud.',
+      kitchen: 'Chop it, then wait before you cook it. Dr. Greger suggests 40 minutes, to let sulforaphane form. Peel the stem and eat that too.',
       sources: [
         { title: 'Origins of the cabbage family', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8476135/' },
         { title: 'University of Maryland on eating the buds', url: 'https://marylandgrows.umd.edu/2023/07/07/beyond-broccoli-part-six-flowers-bud/' },
@@ -340,6 +370,7 @@ export const STORIED: Plant[] = [
   {
     id: 'kale',
     name: 'Kale',
+    kind: 'vegetable',
     aliases: [],
     pull: { cooked: '+--' },
     story: {
@@ -351,6 +382,8 @@ export const STORIED: Plant[] = [
       living: 'In the cold, kale puts more sugar in its leaves, and the sugar helps keep them from freezing. Gardeners swear frost makes it sweet. One careful test found only a slight rise.',
       nature: 'Bitter and sweet. Lists disagree on whether it warms or cools.',
       feeds: 'Vitamins A, C and K',
+      look: 'Dip a leaf in water and watch the drops roll away. A fine coat of wax keeps it dry.',
+      kitchen: 'Rub raw leaves with oil and salt until they turn dark and soft.',
       sources: [
         { title: 'Origins of the cabbage family', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8476135/' },
         { title: 'Jacobs University on kale and cold', url: 'https://idw-online.de/en/news728025' },
@@ -362,6 +395,7 @@ export const STORIED: Plant[] = [
   {
     id: 'spinach',
     name: 'Spinach',
+    kind: 'vegetable',
     aliases: [],
     pull: { cooked: '-+-', raw: '+--' },
     charts: BANYAN,
@@ -374,6 +408,8 @@ export const STORIED: Plant[] = [
       living: 'Most spinach plants are either male or female, and the wind carries pollen between them. We nearly always eat them before they have the chance.',
       nature: 'Cool. Sweet.',
       feeds: 'Folate, vitamin A and manganese',
+      look: 'Cook a whole bagful and see what is left. Most of a leaf is water.',
+      kitchen: 'Give it one minute in the pan, then squeeze it dry. A little lemon wakes it up.',
       sources: [
         { title: 'Spinach genome study, Genome Biology', url: 'https://link.springer.com/article/10.1186/s13059-022-02633-x' },
         { title: 'Review of spinach history', url: 'https://edepot.wur.nl/494645' },
@@ -386,6 +422,7 @@ export const STORIED: Plant[] = [
   {
     id: 'beet',
     name: 'Beet',
+    kind: 'vegetable',
     aliases: ['beetroot'],
     pull: { cooked: '---', raw: '++-' },
     story: {
@@ -397,6 +434,8 @@ export const STORIED: Plant[] = [
       living: 'Slice one across and you see rings, laid down as the root swelled. The red can pass right through you, so do not be alarmed tomorrow. It is only the beet.',
       nature: 'Neutral. Sweet.',
       feeds: 'Folate and potassium',
+      look: 'Save the top inch and stand it in a dish of water. It will grow fresh red-veined leaves.',
+      kitchen: 'Roast it whole in its skin. The skin rubs off easily and the color stays in.',
       sources: [
         { title: 'History of the beet root', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8384405/' },
         { title: 'Beetroot, Wikipedia', url: 'https://en.wikipedia.org/wiki/Beetroot' },
@@ -407,6 +446,7 @@ export const STORIED: Plant[] = [
   {
     id: 'apple',
     name: 'Apple',
+    kind: 'fruit',
     aliases: [],
     pull: { cooked: '---', raw: '+--' },
     charts: BANYAN,
@@ -419,6 +459,8 @@ export const STORIED: Plant[] = [
       living: 'Plant a seed from your apple and you get a tree nobody has met before. That is why every named apple is kept alive by grafting, one living branch set into another tree.',
       nature: 'Cool. Sweet and sour.',
       feeds: 'Fiber, and quercetin in the skin',
+      look: 'Cut one across its middle instead of top to bottom. The seeds sit in a five-pointed star.',
+      kitchen: 'Leave the skin on. That is where the quercetin is.',
       sources: [
         { title: 'Cornell on the journey of the apple', url: 'https://news.cornell.edu/node/288141' },
         { title: 'Iowa State on growing apples from seed', url: 'https://yardandgarden.extension.iastate.edu/faq/can-i-grow-apple-tree-seed' },
@@ -429,6 +471,7 @@ export const STORIED: Plant[] = [
   {
     id: 'rice',
     name: 'Rice',
+    kind: 'grain',
     aliases: ['brown rice', 'white rice'],
     pull: { cooked: '--+' },
     charts: BANYAN,
@@ -441,6 +484,8 @@ export const STORIED: Plant[] = [
       living: 'Rice can stand in water that would drown other crops. Its stems and roots are threaded with air channels, and it breathes through them all the way down into the mud.',
       nature: 'Neutral. Sweet.',
       feeds: 'Energy, and manganese when it is brown',
+      look: 'Find the small pale notch at one end of a brown rice grain. That is where the baby plant sits.',
+      kitchen: 'Rinse white rice until the water runs nearly clear, and the grains will stay separate.',
       sources: [
         { title: 'Dating the first farmed rice', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5488950' },
         { title: 'How rice breathes in flooded soil', url: 'https://link.springer.com/article/10.1186/1939-8433-5-2' },
@@ -451,6 +496,7 @@ export const STORIED: Plant[] = [
   {
     id: 'ginger',
     name: 'Ginger',
+    kind: 'spice',
     aliases: ['ginger root'],
     pull: { cooked: '---' },
     charts: BANYAN,
@@ -463,6 +509,8 @@ export const STORIED: Plant[] = [
       living: 'Its heat keeps changing. Dry it and the fire grows sharper. Cook it and part of that fire turns into something sweeter and softer.',
       nature: 'Warm. Pungent.',
       feeds: 'Gingerols, the compounds behind its heat',
+      look: 'Choose a knob with a fat, pale bud and bury it shallowly in a pot. A green shoot may come up.',
+      kitchen: 'Peel it with the edge of a spoon. Freeze what is left and grate it straight from the freezer.',
       sources: [
         { title: 'Ginger, Wikipedia', url: 'https://en.wikipedia.org/wiki/Ginger' },
         { title: 'Discover on the chemistry of ginger', url: 'https://www.discovermagazine.com/ginger-02-3602' },

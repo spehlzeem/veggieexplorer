@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { plantArt } from '../art/art';
-import { PLANTS } from '../data/plants';
+import { cousins, PLANTS } from '../data/plants';
 import { addDays, weekStart } from './days';
 import type { Meal } from './meals';
 import { moodOf, readMeal } from './moods';
@@ -31,7 +31,17 @@ describe('stories', () => {
       expect([p.id, plantArt(p.id) === plantArt('no such plant')]).toEqual([p.id, false]);
       expect(p.story!.sources.length).toBeGreaterThan(0);
       expect(p.pull).toBeDefined();
+      expect(p.kind).toBeDefined();
     }
+  });
+  it('share one name for each plant family, so cousins can find each other', () => {
+    for (const p of stories) expect(p.story!.family).toMatch(/^[a-z ]+ family$/);
+    expect(cousins('carrot').map((p) => p.id)).toEqual(expect.arrayContaining(['celery', 'fennel', 'cumin', 'cilantro']));
+    expect(cousins('carrot').map((p) => p.id)).not.toContain('carrot');
+  });
+  it('know spices by the words people cook with', () => {
+    expect(ids('curry with turmeric, cumin, cloves, black pepper, jalapenos and mustard')).toEqual(['turmeric', 'cumin', 'clove', 'black-pepper', 'green-chili', 'mustard-seed']);
+    expect(ids('mustard greens and sweet peppers')).toEqual(['mustard-greens', 'pepper']);
   });
 });
 
@@ -59,7 +69,7 @@ describe('reading a typed meal', () => {
     expect(parseMeal('raw carrot and roasted beets for dinner')).toMatchObject({ slot: 'dinner', plants: [{ id: 'carrot', raw: true }, { id: 'beet', raw: false }], unknown: [] });
   });
   it('asks about words it does not know', () => {
-    expect(parseMeal('a bowl of lentils, celeriac and chicken').unknown).toEqual(['celeriac', 'chicken']);
+    expect(parseMeal('a bowl of lentils, salsify and chicken').unknown).toEqual(['salsify', 'chicken']);
     expect(parseMeal('pizza')).toMatchObject({ plants: [], unknown: ['pizza'] });
     expect(parseMeal('  ')).toMatchObject({ plants: [], unknown: [] });
   });
@@ -90,8 +100,8 @@ describe('the creatures', () => {
     expect(readMeal(parseMeal('salad').plants).says).toBe('Radish, tomato and carrot stir Vata, the wind. Cucumber settles it. Try something warm, oily, sour or salty with it.');
   });
   it('leave out plants no chart covers', () => {
-    expect(readMeal(eat('quinoa', 'garlic')).values).toEqual(readMeal(eat('garlic')).values);
-    expect(readMeal(eat('quinoa')).says).toMatch(/No dosha chart/);
+    expect(readMeal(eat('amaranth', 'garlic')).values).toEqual(readMeal(eat('garlic')).values);
+    expect(readMeal(eat('amaranth')).says).toMatch(/No dosha chart/);
   });
 });
 
