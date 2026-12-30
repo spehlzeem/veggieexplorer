@@ -1,11 +1,12 @@
 import { GARDEN_STORIES } from './gardenStories';
+import { ORCHARD_STORIES } from './orchardStories';
 import { SPICE_STORIES } from './spiceStories';
 import { FIRST_STORIES } from './storied';
 import type { Plant } from './types';
 import { slug, UNWRITTEN } from './unwritten';
 
 /** Plants with a drawing in src/art/plants and a written story. */
-export const STORIED: Plant[] = [...FIRST_STORIES, ...GARDEN_STORIES, ...SPICE_STORIES];
+export const STORIED: Plant[] = [...FIRST_STORIES, ...GARDEN_STORIES, ...SPICE_STORIES, ...ORCHARD_STORIES];
 export const PLANTS: Plant[] = [...STORIED, ...UNWRITTEN];
 const BY_ID = new Map(PLANTS.map((p) => [p.id, p]));
 
