@@ -1,24 +1,25 @@
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import { plantImage } from '../art/art';
 import { offer, type Option } from '../lib/options';
-import { PickingGarden } from './PickingGarden';
 import type { MealPlant, Slot } from '../lib/meals';
+import type { Matches } from './Garden';
 import { Icon } from './Icon';
 
 interface Props {
   label: string;
-  feedback: React.ReactNode;
   around: Parameters<typeof offer>[1];
   slot: Slot;
-  onView: () => void;
   plateFor: (slot: Slot) => MealPlant[];
-  onRemove: (id: string, slot: Slot) => void;
+  /** Results fit in the garden. On a phone the keyboard would cover them, so they go in a list. */
+  roomy: boolean;
   onAdd: (option: Option) => void;
   inputRef: RefObject<HTMLInputElement | null>;
+  /** The garden below the field, which shows what the words in it would grow. */
+  garden: (typed: { matches?: Matches | undefined; preview?: Option | undefined; slot: Slot }) => React.ReactNode;
 }
 
 /** Search, dishes and whole lists in one field. A listbox combobox, so it works by keyboard and by screen reader. */
-export function Adder({ label, feedback, around, slot, plateFor, onView, onRemove, onAdd, inputRef }: Props) {
+export function Adder({ label, around, slot, plateFor, roomy, onAdd, inputRef, garden }: Props) {
   const id = useId();
   const [text, setText] = useState('');
   const [open, setOpen] = useState(false);
@@ -30,7 +31,7 @@ export function Adder({ label, feedback, around, slot, plateFor, onView, onRemov
   const first = text.trim() && options[0] && options[0].kind !== 'custom' ? 0 : -1;
   const active = at === undefined ? first : Math.min(at, options.length - 1);
 
-  const inGarden = open && !!text.trim() && options.length > 0 && options.every((o) => o.kind === 'plant');
+  const inGarden = roomy && open && !!text.trim() && options.length > 0 && options.every((o) => o.kind === 'plant');
   const preview = text.trim() && options[0]?.kind === 'group' ? options[0] : undefined;
   const oneDish = !!preview && options.length === 1;
   // Keep the whole recipe visible, but offer only the ingredients still missing.
@@ -41,7 +42,7 @@ export function Adder({ label, feedback, around, slot, plateFor, onView, onRemov
   const partial = !!preview && remaining !== preview.plants.length;
   const noun = remaining === 1 ? 'plant' : 'plants';
   const dishLabel = !preview ? '' : complete ? `Already in ${target}`
-    : partial ? `Add ${remaining} remaining ${noun}`
+    : partial ? `Add ${remaining} more ${noun}`
     : `Add ${preview.dish ?? 'all'} (${remaining} ${noun})`;
   const listId = `${id}-list`;
 
@@ -88,7 +89,7 @@ export function Adder({ label, feedback, around, slot, plateFor, onView, onRemov
 
   const current = options[active];
   const disabled = complete && current === preview;
-  const submitLabel = !current || !text.trim() ? 'Show suggestions'
+  const submitLabel = !current ? 'Add'
     : current === preview ? complete ? dishLabel : `${dishLabel} to ${target}`
     : `Add ${current.title}`;
   let n = -1;
@@ -100,13 +101,14 @@ export function Adder({ label, feedback, around, slot, plateFor, onView, onRemov
           <Icon name="search" />
           <input
             id={`${id}-in`} ref={inputRef} type="text" role="combobox" autoComplete="off" autoCapitalize="off" spellCheck={false} enterKeyHint="done"
-            placeholder="Search plants or dishes"
+            placeholder="A plant, a dish or a list"
             aria-expanded={open && options.length > 0} aria-controls={listId} aria-autocomplete="list" aria-activedescendant={open && active >= 0 ? `${listId}-${active}` : undefined}
             value={text} onChange={(e) => type(e.target.value)} onClick={() => setOpen(true)} onKeyDown={onKey}
           />
           {text && <button type="button" className="icon-button" aria-label="Clear" onClick={() => { type(''); inputRef.current?.focus(); }}><Icon name="close" /></button>}
-          <button type="button" className="submit" disabled={disabled} aria-label={submitLabel}
-            onPointerDown={(e) => e.preventDefault()} onClick={submit}><Icon name={disabled ? 'check' : 'arrow'} /></button>
+          {text.trim() && current && (
+            <button type="button" className="button" disabled={disabled} aria-label={submitLabel} onPointerDown={(e) => e.preventDefault()} onClick={submit}>{disabled ? 'Added' : partial && current === preview ? `Add ${remaining} more` : 'Add'}</button>
+          )}
         </div>
         {!inGarden && <div className={oneDish ? 'dish-match' : 'adder-menu'} hidden={!open || (!options.length && !hint)}>
           <div id={listId} ref={list} role="listbox" aria-label="Plants and dishes">
@@ -143,13 +145,7 @@ export function Adder({ label, feedback, around, slot, plateFor, onView, onRemov
         </div>}
       </div>
       {inGarden && hint && <p className="menu-hint" role="status">{hint}</p>}
-      <PickingGarden feedback={feedback} onView={onView} slot={target} around={target === slot ? around : { ...around, plate }}
-        preview={preview} onRemove={(id) => onRemove(id, target)} onAdd={onAdd}
-        matches={inGarden ? { options, selected: active, listId, onPoint: setAt, onPick: choose } : undefined}>
-        {oneDish && !open && (complete
-          ? <span role="status">{dishLabel}</span>
-          : <button type="button" onClick={() => choose(preview)}><Icon name="plus" />{dishLabel}</button>)}
-      </PickingGarden>
+      {garden({ slot: target, preview, matches: inGarden ? { options, selected: active, listId, onPoint: setAt, onPick: choose } : undefined })}
     </>
   );
 }

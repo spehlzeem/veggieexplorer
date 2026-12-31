@@ -111,7 +111,8 @@ it('logs to an earlier day without touching today', async () => {
 
 it('explains a dosha when its creature is pressed', async () => {
   render(<App />);
-  await userEvent.setup().click(screen.getByRole('button', { name: /^Pitta/ }));
+  const user = await log('garlic');
+  await user.click(screen.getByRole('button', { name: /^Pitta/ }));
   expect(screen.getByText(/Fire with a little water/)).toBeTruthy();
 });
 
@@ -150,21 +151,32 @@ it('points out relatives already eaten this week', async () => {
   expect(screen.getByText(/2 eaten this week/)).toBeTruthy();
 });
 
-it('picks by sight, keeps the meal through a shuffle and can undo a second tap', async () => {
+it('starts bare and grows with every plant logged', async () => {
+  const { container } = render(<App />);
+  const leaves = (strand: string) => container.querySelectorAll(`${strand} .unfurl`).length;
+  const growth = () => Number(document.documentElement.style.getPropertyValue('--growth'));
+  expect(screen.getByText(/Nothing is growing yet/)).toBeTruthy();
+  expect([leaves('.left'), leaves('.wide'), growth()]).toEqual([0, 0, 0]);
+  const user = await log('salad');
+  expect([leaves('.left'), leaves('.wide'), growth()]).toEqual([5, 5, 5 / 30]);
+  expect(screen.queryByText(/Nothing is growing yet/)).toBeNull();
+  // Up one side, then across the top. The salad stands behind while dinner is in front.
+  await user.click(screen.getByRole('button', { name: 'Dinner' }));
+  await log('rice, kale, garlic, peas', user);
+  expect([leaves('.left'), leaves('.top-strand'), leaves('.wide')]).toEqual([7, 2, 9]);
+  expect(container.querySelectorAll('.meadow img')).toHaveLength(5);
+});
+
+it('sows a seed with one tap and leaves the other seeds in place', async () => {
   render(<App />);
   const user = userEvent.setup();
-  await user.click(screen.getByRole('button', { name: /^Add Tomato to / }));
-  expect(plants()).toEqual(['Tomato']);
-  tally(1);
-  await user.click(screen.getByRole('button', { name: 'Shuffle' }));
-  expect(screen.queryByRole('button', { name: /^Add Eggplant to / })).toBeNull();
-  const tomato = screen.getByRole('button', { name: /^Take Tomato out of / });
-  expect(tomato.getAttribute('aria-pressed')).toBe('true');
-  await user.click(tomato);
-  tally(0);
-  await user.click(screen.getByRole('button', { name: 'Undo' }));
-  expect(plants()).toEqual(['Tomato']);
-  tally(1);
+  const beds = () => within(screen.getByRole('list', { name: /sow one|Still seeds/ })).getAllByRole('button').map((b) => b.textContent);
+  const before = beds();
+  await user.click(screen.getByRole('button', { name: new RegExp(`^Add ${before[0]} to `) }));
+  expect(plants()).toEqual([before[0]]);
+  expect(beds().slice(0, 5)).toEqual(before.slice(1));
+  await user.click(screen.getByRole('button', { name: 'More seeds' }));
+  expect(beds()).not.toContain(before[1]);
 });
 
 it('turns the garden into a list of illustrated search results that work by pointer or keyboard', async () => {
@@ -190,9 +202,10 @@ it('lets a person pick individual ingredients from a dish and add the rest witho
   await user.type(field(), 'burrito');
   expect(screen.getByRole('option', { name: 'Add burrito (6 plants)' })).toBeTruthy();
   await user.click(screen.getByRole('button', { name: /^Add Black bean to / }));
-  expect(plants()).toEqual(['Black bean']);
+  expect(screen.getByRole('button', { name: /^Take Black bean out of / })).toBeTruthy();
+  tally(1);
   expect(field().value).toBe('burrito');
-  await user.click(screen.getByRole('button', { name: 'Add 5 remaining plants' }));
+  await user.click(screen.getByRole('button', { name: /^Add 5 more plants to / }));
   expect(plants()).toEqual(['Black bean', 'Corn', 'Sweet pepper', 'Onion', 'Cilantro', 'Avocado']);
   tally(6);
 });

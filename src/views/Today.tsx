@@ -3,15 +3,16 @@ import { Adder } from '../components/Adder';
 import { Garden } from '../components/Garden';
 import { Icon } from '../components/Icon';
 import { PlantStory } from '../components/PlantStory';
-import { Vine } from '../components/Vine';
-import { GOAL } from '../lib/week';
 import { PlateTable } from '../components/PlateTable';
+import { FrameTop } from '../components/Vine';
 import { plantById } from '../data/plants';
 import { addDays, monthDay, shortDay, weekday } from '../lib/days';
+import { useWide } from '../lib/hooks';
 import { SLOTS, type Meal, type Slot } from '../lib/meals';
 import { DOSHAS, pullOf, readMeal, signs, type DoshaId } from '../lib/moods';
-import type { Option } from '../lib/options';
+import { plantOption, seeds, type Option } from '../lib/options';
 import { addTo, clearSlot, lastTime, moveSlot, plateAt, prepareIn, removeFrom } from '../lib/plate';
+import { GOAL } from '../lib/week';
 import { sentenceCase } from '../lib/words';
 
 export interface DayProps {
@@ -26,10 +27,12 @@ export interface DayProps {
   act: (label: string, change: (all: Meal[]) => Meal[]) => void;
 }
 
-export function Today({ meals, week, day, today, slot, onDay, onSlot, act, feedback }: DayProps & { feedback: React.ReactNode }) {
+export function Today({ meals, week, day, today, slot, onDay, onSlot, act }: DayProps) {
   const [picked, setPicked] = useState<string>();
   const [greet, setGreet] = useState<Record<DoshaId, number>>({ vata: 0, pitta: 0, kapha: 0 });
+  const [turn, setTurn] = useState(0);
   const input = useRef<HTMLInputElement>(null);
+  const roomy = useWide(761);
 
   const plate = useMemo(() => plateAt(meals, day, slot), [meals, day, slot]);
   const reading = useMemo(() => readMeal(plate.plants), [plate]);
@@ -54,34 +57,41 @@ export function Today({ meals, week, day, today, slot, onDay, onSlot, act, feedb
 
   const name = plate.dish ?? slot;
   const isToday = day === today;
+  const grown = Math.min(week.size, GOAL);
   const remove = (id: string, from = slot) => act(`${plantById(id).name} removed.`, (all) => removeFrom(all, day, from, id));
   return (
     <main className="today">
+      <FrameTop grown={grown} />
       <section className="composer" aria-label="Log a meal">
-        <div className="when">
-          <p className="date">
-            <button type="button" className="icon-button" aria-label="Previous day" onClick={() => onDay(addDays(day, -1))}><Icon name="left" /></button>
-            <span className="long">{weekday(day)}, {monthDay(day)}</span><span className="short">{shortDay(day)}</span>
-            <button type="button" className="icon-button" aria-label="Next day" disabled={isToday} onClick={() => onDay(addDays(day, 1))}><Icon name="right" /></button>
-            {!isToday && <button type="button" className="link" onClick={() => onDay(today)}>Back to today</button>}
-          </p>
-          <h1 tabIndex={-1}>What did you <em>eat?</em></h1>
-        </div>
+        <p className="date">
+          <button type="button" className="icon-button" aria-label="Previous day" onClick={() => onDay(addDays(day, -1))}><Icon name="left" /></button>
+          <span className="long">{weekday(day)}, {monthDay(day)}</span><span className="short">{shortDay(day)}</span>
+          <button type="button" className="icon-button" aria-label="Next day" disabled={isToday} onClick={() => onDay(addDays(day, 1))}><Icon name="right" /></button>
+          {!isToday && <button type="button" className="link" onClick={() => onDay(today)}>Back to today</button>}
+        </p>
+        <h1 tabIndex={-1}>What did you <em>eat?</em></h1>
         <div className="tabs" role="group" aria-label="Meal">
           {SLOTS.map((s) => {
             const n = plateAt(meals, day, s).plants.length;
-            return <button key={s} type="button" aria-pressed={s === slot} onClick={() => { onSlot(s); setPicked(undefined); }}><Icon name={s} />{sentenceCase(s)}{n > 0 && <span className="n"> {n}<span className="sr"> plants</span></span>}</button>;
+            return <button key={s} type="button" aria-pressed={s === slot} onClick={() => { onSlot(s); setPicked(undefined); }}>{sentenceCase(s)}{n > 0 && <span className="n"> {n}<span className="sr"> plants</span></span>}</button>;
           })}
         </div>
-        <Adder feedback={feedback} label={`Add to ${isToday ? '' : `${weekday(day)} `}${slot}`} around={around} slot={slot} onRemove={remove} onAdd={add} inputRef={input}
+        <Adder
+          label={`Add to ${isToday ? '' : `${weekday(day)} `}${slot}`} around={around} slot={slot} roomy={roomy} onAdd={add} inputRef={input}
           plateFor={(target) => plateAt(meals, day, target).plants}
-          onView={() => {
-            document.querySelector<HTMLElement>('.garden')?.scrollIntoView({ block: 'start' });
-            document.querySelector<HTMLElement>('#meal-name')?.focus({ preventScroll: true });
-          }} />
+          garden={({ matches, preview, slot: target }) => (
+            <>
+              <p className="grow-note">{preview || matches ? '' : !week.size ? 'Nothing is growing yet. Log a plant and this page starts to grow.' : week.size >= GOAL ? `${week.size} plants. The whole page has grown.` : ''}</p>
+              <Garden
+                plants={plate.plants} chosen={chosen?.id} onChoose={setPicked} reading={reading} greet={greet} grown={grown} week={[...week.keys()]} slot={target}
+                matches={matches} preview={roomy ? preview : undefined} eaten={(id) => plateAt(meals, day, target).plants.some((p) => p.id === id)}
+                onToggle={(p) => (plateAt(meals, day, target).plants.some((o) => o.id === p.id) ? remove(p.id, target) : add({ ...plantOption(plantById(p.id), [], around, p.raw), slot: target }))}
+                seeds={seeds({ week, day }, turn)} onSow={(p) => add(plantOption(p, [], around))} onMoreSeeds={() => setTurn(turn + 1)}
+              />
+            </>
+          )}
+        />
       </section>
-
-      <Garden plants={plate.plants} chosen={chosen?.id} onChoose={setPicked} reading={reading} greet={greet} empty={`Nothing planted for ${slot} yet.`} />
 
       {chosen && (
         <div className="ground">
@@ -104,10 +114,6 @@ export function Today({ meals, week, day, today, slot, onDay, onSlot, act, feedb
           <PlantStory id={chosen.id} raw={chosen.raw} week={week} heading="h2" />
         </div>
       )}
-      <a className="week-link" href="#/week">
-        <span>Weekly vine · {week.size} of {GOAL} plants <Icon name="right" /></span>
-        <Vine grown={Math.min(week.size, GOAL)} />
-      </a>
     </main>
   );
 }

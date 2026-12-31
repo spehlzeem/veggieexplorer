@@ -1,6 +1,6 @@
 # Veggie Explorer
 
-Log what you ate and it comes apart into the living plants that made it. Each plant has a story, three creatures react to the meal, and a vine climbs one knot for every different plant in the week. The goal is thirty.
+Log what you ate and it comes apart into the living plants that made it. Each plant has a story, and three creatures react to the meal. The page itself grows with you: it starts bare on Monday, and every different plant adds a leaf to the vine around it and stands in the garden for the rest of the week. The goal is thirty.
 
 ## Run it
 

@@ -745,7 +745,7 @@ def soil():
     r=random.Random(12)
     t=''.join(f'<path d="M{x},{y} q{r.randint(40,90)},{r.randint(-22,22)} {r.randint(110,170)},{r.randint(-14,14)} t{r.randint(110,170)},{r.randint(-16,16)}" fill="none" stroke="#6E5239" stroke-width="1.3"></path>' for x,y in[(r.randint(-60,1150),r.randint(70,205)) for _ in range(17)])
     s=''.join(f'<ellipse cx="{r.randint(0,1280)}" cy="{r.randint(14,215)}" rx="{r.randint(3,9)}" ry="{r.randint(2,6)}" fill="#5C432E"></ellipse>' for _ in range(46))
-    worm='<path d="M506,146 c14,-14 26,12 40,-1 c12,-12 26,10 38,-3" fill="none" stroke="#C08F7C" stroke-width="7" stroke-linecap="round"></path><path d="M526,144 l2,-6 M532,146 l3,-6" stroke="#D9AF9E" stroke-width="2"></path>'
+    worm='<g class="worm"><path d="M506,146 c14,-14 26,12 40,-1 c12,-12 26,10 38,-3" fill="none" stroke="#C08F7C" stroke-width="7" stroke-linecap="round"></path><path d="M526,144 l2,-6 M532,146 l3,-6" stroke="#D9AF9E" stroke-width="2"></path></g>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 230" preserveAspectRatio="xMidYMin slice" aria-hidden="true">{t}{s}{worm}</svg>'
 
 def save(name,text):
@@ -759,6 +759,13 @@ if __name__=='__main__':
     narrow=[(-6,14),(50,22),(110,13),(170,22),(230,13),(290,22),(345,13),(396,18)]
     save('vine-wide.json',json.dumps(vine(wide,1280,104,.6,4),separators=(',',':')))
     save('vine-narrow.json',json.dumps(vine(narrow,390,56,.3,2.2),separators=(',',':')))
+    # the frame around Today: up the left side, across the top, down the right
+    left=[(72,560),(44,480),(84,396),(42,312),(78,228),(40,146),(48,74),(-24,14)]
+    right=[(164,14),(92,74),(100,146),(62,228),(98,312),(56,396),(96,480),(68,560)]
+    tall=lambda p:[(x,y*1.044) for x,y in p]
+    save('vine-left.json',json.dumps(vine(tall(left),140,564,.78,4.4,seed=5,n=7,start=.55,end=.5),separators=(',',':')))
+    save('vine-top.json',json.dumps(vine(wide,1280,104,.7,4.4,seed=8,n=16),separators=(',',':')))
+    save('vine-right.json',json.dumps(vine(tall(right),140,564,.78,4.4,seed=9,n=7,start=.5,end=.55),separators=(',',':')))
     # the week page: every knot sits where its plant's name can be read
     row=lambda y,a,b,n=6,am=9:[(a+(b-a)*i/n,y+(am if i%2 else -am)) for i in range(n+1)]
     big=[(-24,64)]+row(74,60,1140)+[(1236,120),(1250,190),(1200,262)]+row(290,1110,130)+[(44,340),(28,410),(76,482)]+row(508,150,1200)+[(1310,520)]

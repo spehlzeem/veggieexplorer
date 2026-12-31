@@ -1,207 +1,57 @@
 ---
 name: Veggie Explorer
-description: Pick plants by sight or type a meal to log it.
+description: A page that starts bare and grows as you log what you ate.
 colors:
-  ink: "#143f2c"
-  leaf: "#36762e"
-  tender: "#dff2d0"
-  soil: "#103f2b"
-  leaf-pale: "#c5e69d"
-  twine: "#78a35a"
+  ink: "#2b2019"
+  bark: "#6a5848"
+  twine: "#b98f5c"
+  line: "#e6dccb"
+  edge: "#9c8364"
+  soil: "#38281c"
+  leaf: "#47702f"
+  leaf-pale: "#c4d79c"
   white: "#ffffff"
-  wash: "#f2f8ef"
-  bark: "#536b5d"
-  line: "#dce8dd"
-  mist: "#c4dbc9"
 typography:
-  display:
-    fontFamily: "'Newsreader Variable', Georgia, serif"
-    fontSize: "clamp(54px, 6.8vw, 96px)"
-    fontWeight: 460
-    lineHeight: 1
-    letterSpacing: "-0.04em"
-  headline:
-    fontFamily: "'Newsreader Variable', Georgia, serif"
-    fontSize: "clamp(46px, 5.4vw, 76px)"
-    fontWeight: 400
-    lineHeight: 0.98
-    letterSpacing: "-0.03em"
-  title:
-    fontFamily: "'Newsreader Variable', Georgia, serif"
-    fontSize: "20px"
-    fontWeight: 450
-    lineHeight: 1.2
-  prose:
-    fontFamily: "'Newsreader Variable', Georgia, serif"
-    fontSize: "18.5px"
-    fontWeight: 400
-    lineHeight: 1.58
-  body:
-    fontFamily: "'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.5
-  label:
-    fontFamily: "'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "15px"
-    fontWeight: 550
-    lineHeight: 1.5
-  pick:
-    fontFamily: "'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "16px"
-    fontWeight: 550
-    lineHeight: 1.2
+  question: { fontFamily: "Newsreader Variable", fontSize: "68px", fontWeight: 400 }
+  title: { fontFamily: "Newsreader Variable", fontSize: "clamp(46px, 5.4vw, 76px)", fontWeight: 400 }
+  prose: { fontFamily: "Newsreader Variable", fontSize: "18.5px", lineHeight: 1.58 }
+  body: { fontFamily: "Instrument Sans Variable", fontSize: "16px", lineHeight: 1.5 }
 rounded:
-  toast: "14px"
-  menu: "16px"
-  pick: "24px"
-  button: "28px"
-  meal: "40px"
-  field: "48px"
-  circle: "50%"
-spacing:
-  xs: "4px"
-  sm: "8px"
-  md: "12px"
-  lg: "16px"
-  xl: "20px"
-  xxl: "24px"
-components:
-  button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.white}"
-    rounded: "{rounded.button}"
-    padding: "0 22px"
-  button-icon:
-    textColor: "{colors.bark}"
-    size: "44px"
-  button-submit:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.white}"
-    rounded: "{rounded.circle}"
-    size: "54px"
-  button-submit-hover:
-    backgroundColor: "{colors.leaf}"
-  button-submit-disabled:
-    backgroundColor: "{colors.wash}"
-    textColor: "{colors.bark}"
-  navigation:
-    textColor: "{colors.bark}"
-  meal:
-    typography: "{typography.label}"
-    textColor: "{colors.bark}"
-    rounded: "{rounded.meal}"
-    padding: "0 17px"
-  meal-selected:
-    textColor: "{colors.ink}"
-    backgroundColor: "{colors.tender}"
-  search:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.field}"
-    height: "72px"
-    padding: "0 9px 0 24px"
-  suggestions:
-    backgroundColor: "{colors.white}"
-    rounded: "{rounded.menu}"
-  dish:
-    backgroundColor: "{colors.tender}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pick}"
-    padding: "8px 16px"
-  pick:
-    typography: "{typography.pick}"
-    textColor: "{colors.white}"
-    rounded: "{rounded.pick}"
-    padding: "5px 9px"
-  pick-selected:
-    backgroundColor: "{colors.tender}"
-    textColor: "{colors.ink}"
-  guide-portrait:
-    typography: "{typography.title}"
-    textColor: "{colors.ink}"
+  control: "3px"
 ---
 
-# Design System: Veggie Explorer
+# Design: Veggie Explorer
 
-## Overview
+## The idea: you grow the site by logging
 
-**Creative North Star: "The edible garden"**
+An empty week is white space, a length of bare twine and a strip of brown soil with seeds in it. Everything green has been eaten. If something green is on the page and the person did not log it, it should not be there. The exceptions are search results, a dish being previewed, and the field guide, because those are plants being looked at.
 
-A plant is a control. The same drawing people pick from the garden appears in search, in their meal and in the field guide. Leaves spread into white space. A straight edge of dark green reveals the roots.
+What grows, in `week.size` from 0 to 30:
 
-Keep the garden playful and the controls quiet. Give each plant a readable name, keep actions close to the drawing and let a check mark show what went into the meal.
+| Part | How it grows | Where |
+|---|---|---|
+| Vine | One leaf cluster for each plant. From 1080px it climbs the left side (7), crosses the top (16) and comes down the right (7). Narrower screens use one strand across the top. | `Vine.tsx` |
+| Meadow | Every plant this week stands small and pale behind the meal, and keeps its place as others come up. | `Garden.tsx` |
+| Meal | The plants of the open meal stand in front at full size, roots first, then shoots. | `Garden.tsx` |
+| Creatures | They arrive with the first plant in a meal. | `Garden.tsx` |
+| Mark | A seed beside the name, then a sprout that fills out. | `Icon.tsx` |
+| Accent | `--growth` (0 to 1) turns the accent from bark to leaf. | `styles.css` |
+| Page | The meal table and the story appear under the soil once there is a meal. | `Today.tsx` |
 
-**Key Characteristics**
+An earlier week shows the page as it had grown by the end of that week.
 
-- Original plant portraits with visible roots
-- White space above a continuous band of green
-- Serif stories and compact sans serif controls
+## Look
 
-## Colors
+- White page, brown ink, twine hairlines, brown soil. Green is earned, so never use it for decoration.
+- Newsreader for questions, names and stories. Instrument Sans for controls and labels.
+- Corners are 3px. **No pills, chips, circles, tinted bubbles or icon badges.** A chosen tab is a word with a line under it.
+- One soil line runs across the garden. Every drawing meets it at 230 of 420 units (54.76%).
+- The plant drawings are loved. Do not restyle, recolor or crop them in the garden.
 
-The illustrations supply the reds, purples and yellows. Green carries the interface.
+## Behavior
 
-### Primary
-
-- **Forest ink** colors text and solid buttons. **Leaf green** marks actions, focus and italic emphasis.
-- **Tender green** fills the active meal, highlighted plant and dish action.
-
-### Secondary
-
-- **Deep soil** sits behind roots and meal details. **Pale leaf** marks focus there.
-- **Green twine** underlines links and active filters.
-
-### Neutral
-
-- **White** gives foliage room and keeps names legible on soil. **Garden wash** groups logged plants.
-- **Bark** softens secondary text on white. **Mist** serves that role on soil. **Fine sage** separates rows on white.
-
-**The soil line rule.** Align the change from white to green with the plant’s stem base (230 of 420 SVG units). Keep that point fixed when a plant scales or sways.
-
-## Typography
-
-Use Newsreader for questions, plant stories and guide names. The large question takes a short italic accent. Set story text in a narrow column (up to 62ch) with a larger italic lead (26px).
-
-Use Instrument Sans for actions, dates, counts and ingredient controls. Keep tabular figures in the weekly tally. On phones the question scales down (40–58px) and search text stays at reading size (16px).
-
-## Layout
-
-Center the working controls between the tallest plants. Cap search width (630px) and let the garden span the page. Show nine quick picks on wide screens, seven at tablet widths (up to 940px) and five on phones (up to 760px). Shuffle changes the middle plants. Let longer results scroll sideways.
-
-Stack meal details and story at narrower widths (up to 1080px). On phones move navigation to the bottom, reserve the safe area and stack each pick icon above its name. On short screens reduce the space above the plants and the depth of soil.
-
-## Elevation & Depth
-
-The garden and guide sit flat. Roots fade into the soil before they meet labels. A soft shadow lifts the search field, its menu and floating Undo. Focus strengthens the field’s green edge. Give other controls a visible outline (2px with a 3px offset).
-
-## Shapes
-
-Use full curves for search and meal choices, circles for the submit arrow and check marks, and square edges for guide portraits. Draw control icons with rounded strokes (1.6 units on a 20-unit grid).
-
-## Components
-
-### Plant controls
-
-Make the drawing and name one target. Hover and keyboard focus tip the plant slightly (2°) and enlarge it (5%). On soil, outline the focused label in white. Pressing a plant in the garden toggles its check. In search, the highlighted option keeps its plus until the user chooses it.
-
-### Search and dishes
-
-Pair the field with a circular submit button. Show plant matches in the garden and mixed suggestions in a menu with small portraits. Arrow keys move the highlight, Enter chooses and Escape closes. A dish previews individual plants and offers to add the missing ingredients together.
-
-### Meals and navigation
-
-Give the active meal a pale fill. Mark the current page with heavier type and a thin green line. Keep date arrows and meal choices easy to tap (at least 44px high). Place Undo near the garden controls and float it when those controls scroll away.
-
-### Logged plants and stories
-
-Underline the plant whose story is open. Keep the three creatures beside the meal on wide screens and below it on phones. Pair each creature with its name and mood. Use the same plant portrait in the field guide, with the common name below.
-
-Reveal roots before shoots. Pause offscreen swaying and disable animations and transitions when reduced motion is requested.
-
-## Do's and Don'ts
-
-- **Do** keep the same plant recognizable from its first search result to its story.
-- **Do** keep focus visible against both white and soil.
-- **Don't** let the roots obscure a plant name.
-- **Don't** use color alone to tell someone what they logged.
+- One field takes a plant, a dish or a list. From 761px, matching plants stand up in the garden as options. On phones the keyboard would cover them, so they appear in a list.
+- A dish shows its plants in the garden. Each can go in alone, and the button adds the rest.
+- Seeds are plants not eaten this week. One tap sows one.
+- Every change can be undone from the bar at the bottom left for about 20 seconds.
+- Targets are at least 44px. Text contrast is at least 4.5:1. Reduced motion keeps every state and drops the movement.

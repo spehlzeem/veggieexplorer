@@ -31,7 +31,7 @@ export interface Offer {
 interface Around {
   plate: MealPlant[];
   week: { has(id: string): boolean };
-  /** Turns the empty-field ideas over each day. */
+  /** Turns the seeds over each day. */
   day: string;
   recent: string[];
   last?: { day: string; plate: { plants: MealPlant[]; dish?: string } } | undefined;
@@ -61,11 +61,14 @@ export const plantOption = (plant: Plant, before: MealPlant[], around: Around, r
   fresh: !around.week.has(plant.id),
 });
 
-/** A different handful each day, so the empty field is worth opening. */
-function ideas(around: Around): Plant[] {
-  const pool = PLANTS.filter((p) => p.story && !around.week.has(p.id));
-  const start = [...around.day].reduce((t, c) => t * 31 + c.charCodeAt(0), 7) % Math.max(1, pool.length);
-  return [0, 1, 2, 3, 4].flatMap((i) => pool[(start + i * 7) % pool.length] ?? []).filter((p, i, all) => all.indexOf(p) === i);
+const mix = (s: string) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+
+/** Plants not eaten yet this week, in a new order each day. Sowing one leaves the others where they are. */
+export function seeds(around: Pick<Around, 'week' | 'day'>, turn = 0, size = 6): Plant[] {
+  const pool = PLANTS.filter((p) => p.story && !around.week.has(p.id))
+    .map((p) => ({ p, at: mix(around.day + p.id) })).sort((a, b) => a.at - b.at).map(({ p }) => p);
+  const from = pool.length > size ? (turn * size) % pool.length : 0;
+  return [...pool.slice(from), ...pool.slice(0, from)].slice(0, size);
 }
 
 export function offer(query: string, around: Around): Offer {
@@ -82,7 +85,6 @@ export function offer(query: string, around: Around): Offer {
     }
     const often = around.recent.filter((id) => !onPlate(id)).slice(0, 4).map((id) => plantOption(plantById(id), [], around));
     if (often.length) groups.push({ title: 'You often eat', options: often });
-    groups.push({ title: 'Not yet this week', options: ideas(around).filter((p) => !onPlate(p.id)).map((p) => plantOption(p, [], around)) });
     return { groups };
   }
 

@@ -5,7 +5,7 @@ import { RECIPES } from '../data/recipes';
 import { addDays, weekStart } from './days';
 import type { Meal } from './meals';
 import { readMeal } from './moods';
-import { offer } from './options';
+import { offer, seeds } from './options';
 import { parseMeal } from './parse';
 import { addTo, clearSlot, lastTime, moveSlot, plateAt, removeFrom } from './plate';
 import { forgetMemory, updateMeals } from './store';
@@ -140,8 +140,11 @@ describe('adding', () => {
   it('offers a word it does not know as a new plant', () => {
     expect(titles('salsify')).toEqual(['Add “salsify” as a new plant']);
   });
-  it('has something to suggest before anything is typed', () => {
-    expect(titles('').length).toBeGreaterThan(3);
+  it('offers seeds you have not eaten, and never the same handful twice in a row', () => {
+    const first = seeds(around).map((p) => p.id);
+    expect(first).toHaveLength(6);
+    expect(seeds({ ...around, week: new Map([[first[0]!, meal({})]]) }).map((p) => p.id)).not.toContain(first[0]);
+    expect(seeds(around, 1).some((p) => first.includes(p.id))).toBe(false);
   });
 });
 

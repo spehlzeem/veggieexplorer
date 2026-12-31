@@ -28,4 +28,4 @@ The plant data, SVG portraits and recipes live in src/data and src/art. Research
 
 ## Brand Commitments
 
-Veggie Explorer. This experiment uses green and white, with the original app’s illustrations as controls and search results.
+Veggie Explorer. You grow the site by logging: it starts as white space, bare twine and brown soil, and green arrives only with the plants you eat. Twine brown and white with small green accents, pothos-like sprawl, and no bubbles (pills, chips, round buttons). The plant illustrations stay as they are.

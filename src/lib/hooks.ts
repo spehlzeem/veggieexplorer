@@ -15,6 +15,19 @@ export function useToday() {
   return today;
 }
 
+/** True on screens at least this wide. */
+export function useWide(px: number) {
+  const query = `(min-width: ${px}px)`;
+  const [wide, setWide] = useState(() => window.matchMedia?.(query).matches ?? true);
+  useEffect(() => {
+    const media = window.matchMedia?.(query);
+    const change = () => setWide(media?.matches ?? true);
+    media?.addEventListener('change', change);
+    return () => media?.removeEventListener('change', change);
+  }, [query]);
+  return wide;
+}
+
 export type Route = { page: 'today' | 'week' | 'guide' } | { page: 'plant'; id: string };
 
 const readRoute = (): Route => {
